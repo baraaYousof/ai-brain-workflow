@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI Development Brain"
+  short_description: "Open, understand, and route project work"
+  default_prompt: "Use $brain to open this repository's Brain workspace, explain its current state, and show the safe next actions."
+
+policy:
+  allow_implicit_invocation: false

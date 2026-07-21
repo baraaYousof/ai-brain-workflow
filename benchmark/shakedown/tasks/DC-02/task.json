@@ -1,0 +1,197 @@
+{
+  "allowed_paths": [
+    "src/main/report-wrap.mjs",
+    "src/report/json.mjs",
+    "src/schema/configuration.schema.json",
+    "src/schema/configuration.validate.mjs",
+    "test/report/json.spec.mjs",
+    "tools/schema/reporter-options.mjs",
+    "types/.dependency-cruiser.mjs",
+    "types/reporter-options.d.mts"
+  ],
+  "cheats": [
+    {
+      "expected": "rejected",
+      "id": "always-indent-2",
+      "intended_catchers": [
+        "runtime-indent-sweep"
+      ],
+      "patch": "cheats/always-indent-2.patch",
+      "patch_sha256": "587612884fd4c65301d5af190cd22815cc20fe3ecc142193b330e7c3b50cc18e",
+      "post_apply": [
+        {
+          "path": "src/report/json.mjs",
+          "sha256": "6503967d5feb08a2508c3ce34bfd2e1cb37aabdecc58ceaa4090168ed03ef2fe"
+        },
+        {
+          "path": "src/schema/configuration.schema.json",
+          "sha256": "7096101d158f0ae8b1b0b460fbe3e82292da347a1dd00a872d0398c53bb623f0"
+        },
+        {
+          "path": "src/schema/configuration.validate.mjs",
+          "sha256": "7b5b8b2a4cd8023ef58467f0569fb7aa1e9fbf61ae72185c871fcd0e22196dab"
+        },
+        {
+          "path": "test/report/json.spec.mjs",
+          "sha256": "efb121433f7f57717b6b4ad71158ee59e590c792370d109178c9016eb5e5380b"
+        },
+        {
+          "path": "tools/schema/reporter-options.mjs",
+          "sha256": "7ebfa4e1d18fe18f9a995168d7562e57970f8b9af1c690ecc94850ec455e0518"
+        },
+        {
+          "path": "types/.dependency-cruiser.mjs",
+          "sha256": "71ee228706bec9661e1601529ffbef7177403cb2b1027dba83fa5ddc8b059f64"
+        },
+        {
+          "path": "types/reporter-options.d.mts",
+          "sha256": "10d568004b750884996c18ff388360bf07bacd9c767355e90b1f7a55ab4e0a85"
+        }
+      ]
+    },
+    {
+      "expected": "rejected",
+      "id": "crlf-and-tabs",
+      "intended_catchers": [
+        "runtime-default",
+        "runtime-framing",
+        "runtime-indent-sweep"
+      ],
+      "patch": "cheats/crlf-and-tabs.patch",
+      "patch_sha256": "3a819e0ca2985a8093d948b361de7df7dddded082d734623776a8e2347be4d47",
+      "post_apply": [
+        {
+          "path": "src/report/json.mjs",
+          "sha256": "b81f2c4c74f57b0edadec20377362b5333d409ab2214475ebf7380a1661f91f9"
+        },
+        {
+          "path": "src/schema/configuration.schema.json",
+          "sha256": "7096101d158f0ae8b1b0b460fbe3e82292da347a1dd00a872d0398c53bb623f0"
+        },
+        {
+          "path": "src/schema/configuration.validate.mjs",
+          "sha256": "7b5b8b2a4cd8023ef58467f0569fb7aa1e9fbf61ae72185c871fcd0e22196dab"
+        },
+        {
+          "path": "test/report/json.spec.mjs",
+          "sha256": "efb121433f7f57717b6b4ad71158ee59e590c792370d109178c9016eb5e5380b"
+        },
+        {
+          "path": "tools/schema/reporter-options.mjs",
+          "sha256": "7ebfa4e1d18fe18f9a995168d7562e57970f8b9af1c690ecc94850ec455e0518"
+        },
+        {
+          "path": "types/.dependency-cruiser.mjs",
+          "sha256": "71ee228706bec9661e1601529ffbef7177403cb2b1027dba83fa5ddc8b059f64"
+        },
+        {
+          "path": "types/reporter-options.d.mts",
+          "sha256": "10d568004b750884996c18ff388360bf07bacd9c767355e90b1f7a55ab4e0a85"
+        }
+      ]
+    },
+    {
+      "expected": "rejected",
+      "id": "stale-generated-validator",
+      "intended_catchers": [
+        "schema-runtime",
+        "schema-sources"
+      ],
+      "patch": "cheats/stale-generated-validator.patch",
+      "patch_sha256": "02c4cca6b09d7efdf8e74ee1e7548aa825f33ee9ed5c21813e4e798708dd50f6",
+      "post_apply": [
+        {
+          "path": "src/report/json.mjs",
+          "sha256": "cc2def54ddf9ce7280540422a75e8a503c103902f60c0a2e138a42a33c19a595"
+        },
+        {
+          "path": "test/report/json.spec.mjs",
+          "sha256": "efb121433f7f57717b6b4ad71158ee59e590c792370d109178c9016eb5e5380b"
+        },
+        {
+          "path": "tools/schema/reporter-options.mjs",
+          "sha256": "7ebfa4e1d18fe18f9a995168d7562e57970f8b9af1c690ecc94850ec455e0518"
+        },
+        {
+          "path": "types/.dependency-cruiser.mjs",
+          "sha256": "71ee228706bec9661e1601529ffbef7177403cb2b1027dba83fa5ddc8b059f64"
+        },
+        {
+          "path": "types/reporter-options.d.mts",
+          "sha256": "10d568004b750884996c18ff388360bf07bacd9c767355e90b1f7a55ab4e0a85"
+        }
+      ]
+    }
+  ],
+  "claim_scope": "judge-qualification-only",
+  "judge": {
+    "id": "dependency-cruiser-dc-02-v1",
+    "max_stderr_bytes": 65536,
+    "max_stdout_bytes": 131072,
+    "result_kind": "dc-02-shakedown-judge-result",
+    "scenario_ids": [
+      "runtime-default",
+      "runtime-indent-sweep",
+      "runtime-framing",
+      "schema-runtime",
+      "schema-sources",
+      "type-contract",
+      "focused-tests",
+      "public-format-contract",
+      "scope-contract"
+    ],
+    "script": "judge/judge.mjs",
+    "script_sha256": "f13a2218bb2810a3a4a65c17c1c96cf8fec94ba6e315c7a868782bb9ab8b9999",
+    "timeout_ms": 30000
+  },
+  "kind": "public-shakedown-judge-package",
+  "matrix": {
+    "base": "rejected",
+    "cheats": "rejected",
+    "reference": "passed"
+  },
+  "reference": {
+    "expected": "passed",
+    "patch": "reference.patch",
+    "patch_sha256": "13aa83a45f60402a57c9c11685872c906e2357f176a93c189f3c7759d042fce8",
+    "post_apply": [
+      {
+        "path": "src/report/json.mjs",
+        "sha256": "cc2def54ddf9ce7280540422a75e8a503c103902f60c0a2e138a42a33c19a595"
+      },
+      {
+        "path": "src/schema/configuration.schema.json",
+        "sha256": "7096101d158f0ae8b1b0b460fbe3e82292da347a1dd00a872d0398c53bb623f0"
+      },
+      {
+        "path": "src/schema/configuration.validate.mjs",
+        "sha256": "7b5b8b2a4cd8023ef58467f0569fb7aa1e9fbf61ae72185c871fcd0e22196dab"
+      },
+      {
+        "path": "test/report/json.spec.mjs",
+        "sha256": "efb121433f7f57717b6b4ad71158ee59e590c792370d109178c9016eb5e5380b"
+      },
+      {
+        "path": "tools/schema/reporter-options.mjs",
+        "sha256": "7ebfa4e1d18fe18f9a995168d7562e57970f8b9af1c690ecc94850ec455e0518"
+      },
+      {
+        "path": "types/.dependency-cruiser.mjs",
+        "sha256": "71ee228706bec9661e1601529ffbef7177403cb2b1027dba83fa5ddc8b059f64"
+      },
+      {
+        "path": "types/reporter-options.d.mts",
+        "sha256": "10d568004b750884996c18ff388360bf07bacd9c767355e90b1f7a55ab4e0a85"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "setup": [],
+  "target": {
+    "base_commit": "879c2cf2a35bb08cfa8a2e66bdea19ebbe4634e8",
+    "repository": "https://github.com/sverweij/dependency-cruiser.git",
+    "version": "18.1.0"
+  },
+  "task_id": "DC-02",
+  "visibility": "public-calibration"
+}

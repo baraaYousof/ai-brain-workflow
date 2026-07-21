@@ -1,0 +1,33 @@
+filters:
+  and:
+    - file.inFolder("80 Benchmarks")
+    - file.hasTag("brain/benchmark")
+properties:
+  file.name:
+    displayName: Benchmark artifact
+  task_id:
+    displayName: Task
+views:
+  - type: table
+    name: Registrations and tasks
+    filters:
+      or:
+        - kind == "benchmark"
+        - kind == "benchmark-task"
+    order:
+      - file.name
+      - kind
+      - status
+      - task_id
+      - area
+      - verified_at
+  - type: table
+    name: Critical reviews
+    filters:
+      and:
+        - kind == "review"
+    order:
+      - file.name
+      - status
+      - model
+      - verified_at

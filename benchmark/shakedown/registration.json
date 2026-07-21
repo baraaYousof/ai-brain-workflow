@@ -1,0 +1,79 @@
+{
+  "assets": [
+    {
+      "path": ".gitattributes",
+      "sha256": "2242e559fd451e404f1638d06f0ee35d8bed4f987c724e44416d14dc7de833ac"
+    },
+    {
+      "path": "benchmark/schemas/shakedown-qualification.schema.json",
+      "sha256": "f44de4984383c4be4459a9d163247a3f5f86ecb14e3250e0f52a194a40930dc3"
+    },
+    {
+      "path": "benchmark/schemas/shakedown-task-package.schema.json",
+      "sha256": "8c22c25894dc3dd337f09de8e69297470329c3f0c106e96ef07b60297b5a6279"
+    },
+    {
+      "path": "scripts/qualify-shakedown.mjs",
+      "sha256": "f9148f9e56b1e438afcb804e7be026a97f52b37c2d4229882e12176c972b6eb4"
+    },
+    {
+      "path": "src/benchmark/bounded-process.mjs",
+      "sha256": "8ffa41f6d1669d90b816bddb3424b8a835a5f4f55525a13548f1be39585983cf"
+    },
+    {
+      "path": "src/benchmark/codex-adapter.mjs",
+      "sha256": "9117db1b9afa2a7a40d62010cd834615fe560dd5261d7bb1d1c15c2023bca0ca"
+    },
+    {
+      "path": "src/benchmark/codex-events.mjs",
+      "sha256": "9b9ea34cac811eeb9545dd130ab149e8140815cbe3a6fb52783709a624942eef"
+    },
+    {
+      "path": "src/benchmark/evidence-bundle.mjs",
+      "sha256": "f88ddb6cf7ffe7475c4e5f9e00e677cef398e1791c20b5e546412bb972cc111e"
+    },
+    {
+      "path": "src/benchmark/executor-result.mjs",
+      "sha256": "ed2ce02c3b9f050f643265215026b271a7bfc340685ff9a4dcce40ba09cf8f43"
+    },
+    {
+      "path": "src/benchmark/git-attempt.mjs",
+      "sha256": "f8d75273113850b0083edbffe993882bbc4756f0e6f5a4e5846f20d5d9bbb401"
+    },
+    {
+      "path": "src/benchmark/jsonl-process.mjs",
+      "sha256": "fe5567fc43e9ccb4c7563b83c1d3a3c5de9347d1e177e9e3fbd021db097491e2"
+    },
+    {
+      "path": "src/benchmark/judge-registration.mjs",
+      "sha256": "52b25497510489ca6a8d5a67e6acc16cf2e0207f110a9e486c8afbb195309991"
+    },
+    {
+      "path": "src/benchmark/shakedown-qualification-cli.mjs",
+      "sha256": "d0c37577f5a38757e4efbd374db35427c4dcfc2fee31281ead5c1c433acccae8"
+    },
+    {
+      "path": "src/benchmark/shakedown-qualification-policy.mjs",
+      "sha256": "f23b5d76998e5ef5d9652a9a56d7890a4e5850403b36fab9d58add7b5774297a"
+    },
+    {
+      "path": "src/benchmark/shakedown-qualification.mjs",
+      "sha256": "7d86d91d14e5c29619e1c28b0b9bc9554a115c027bcee87e5522a24c94993d0f"
+    }
+  ],
+  "claim_scope": "judge-qualification-only",
+  "controller_recipe": {
+    "author_date": "2026-07-19T00:00:00.000Z",
+    "author_email": "qualification@local.invalid",
+    "author_name": "AI Development Brain Qualification",
+    "commit_message": "qualification: precommit public judge",
+    "object_format": "sha1",
+    "recipe_version": 1
+  },
+  "kind": "shakedown-qualifier-registration",
+  "public_index": {
+    "path": "benchmark/shakedown/index.json",
+    "sha256": "246f24d36dfb7751d5689fcf725a9383ccfdb6303742e76a575391ac73639ff3"
+  },
+  "schema_version": 1
+}

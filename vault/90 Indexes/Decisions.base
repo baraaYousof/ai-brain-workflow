@@ -1,0 +1,33 @@
+filters:
+  and:
+    - 'file.inFolder("50 Decisions")'
+    - 'file.hasTag("brain/decision")'
+properties:
+  file.name:
+    displayName: "Decision"
+  decision_owner:
+    displayName: "Owner"
+views:
+  - type: table
+    name: "Accepted"
+    filters:
+      and:
+        - 'status == "accepted"'
+    order:
+      - file.name
+      - status
+      - scope
+      - date
+      - decision_owner
+      - related
+  - type: table
+    name: "Open or Superseded"
+    filters:
+      or:
+        - 'status == "proposed"'
+        - 'status == "superseded"'
+    order:
+      - file.name
+      - status
+      - date
+      - supersedes

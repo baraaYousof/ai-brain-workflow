@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "executor-isolation-preflight-registration",
+  "policy_id": "executor-isolation-preflight-v1",
+  "claim_scope": "machine-capability-only",
+  "platform": "linux/amd64",
+  "base_image": "mirror.gcr.io/library/busybox:1.37.0@sha256:9532d8c39891ca2ecde4d30d7710e01fb739c87a8b9299685c63704296b16028",
+  "dockerfile": "benchmark/preflight/Dockerfile",
+  "dockerfile_sha256": "6a86e47098de433e3cdde07ad5950fe8a494963d68ce8cd7b10e0c54db422dc6",
+  "probe": "benchmark/preflight/probe.sh",
+  "probe_sha256": "79380c4424a45d73a19982704b9e5f04ce00234b4989d665efc8ca1acc30f241",
+  "recipe_sha256": "05076bccf845f3b6e4abb5ad68a044e714f4d6e33b22d66b5301ed854854cdac",
+  "record_schema": "benchmark/schemas/capability-preflight.schema.json",
+  "record_schema_sha256": "7bed59ecb00093a76f91ad8a7aad55d70287cf3c1a40fd6c1024395b7f6c87cb",
+  "manifest_isolation_flags_mutable": false,
+  "per_attempt_evidence": false,
+  "benchmark_evidence_eligible": false,
+  "network_policy_enforced": false,
+  "credential_safe_model_execution": false
+}

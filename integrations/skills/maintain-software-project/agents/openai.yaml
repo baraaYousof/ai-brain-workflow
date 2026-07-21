@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Software Project"
+  short_description: "Repair and evolve software without bypassing gates"
+  default_prompt: "Use $maintain-software-project to classify and complete this maintenance request through the correct Brain boundary."

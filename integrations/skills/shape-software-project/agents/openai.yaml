@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shape Software Project"
+  short_description: "Turn a vague idea into a planning-ready spec"
+  default_prompt: "Use $shape-software-project to clarify this idea and produce a structurally planning-ready architecture and specification proposal."

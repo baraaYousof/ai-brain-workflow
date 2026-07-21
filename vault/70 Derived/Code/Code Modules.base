@@ -1,0 +1,33 @@
+filters:
+  and:
+    - 'file.inFolder("70 Derived/Code")'
+    - 'derived_code_nav == true'
+    - 'projection_kind == "module"'
+properties:
+  file.name:
+    displayName: "Module Note"
+  repo_id:
+    displayName: "Repository"
+  module_path:
+    displayName: "Module"
+  file_count:
+    displayName: "Files"
+  imports_in:
+    displayName: "Imports In"
+  imports_out:
+    displayName: "Imports Out"
+  test_count:
+    displayName: "Tests"
+views:
+  - type: table
+    name: "Fresh Code Modules"
+    order:
+      - file.name
+      - repo_id
+      - module_path
+      - file_count
+      - imports_in
+      - imports_out
+      - test_count
+      - generation
+      - file.mtime

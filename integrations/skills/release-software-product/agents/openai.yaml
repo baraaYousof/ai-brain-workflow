@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Software Product"
+  short_description: "Assess product readiness without deploying it"
+  default_prompt: "Use $release-software-product to assemble an honest release-readiness assessment and identify the remaining authorization."

@@ -1,0 +1,11 @@
+diff --git a/src/cache/options-compatible.mjs b/src/cache/options-compatible.mjs
+--- a/src/cache/options-compatible.mjs
++++ b/src/cache/options-compatible.mjs
+@@ -54,7 +54,5 @@ export function optionsAreCompatible(pOldOptions, pNewOptions) {
+     pOldOptions.experimentalStats === pNewOptions.experimentalStats &&
+     pOldOptions.detectJSDocImports === pNewOptions.detectJSDocImports &&
+-    pOldOptions.detectProcessBuiltinModuleCalls ===
+-      pNewOptions.detectProcessBuiltinModuleCalls &&
+     pOldOptions.skipAnalysisNotInRules === pNewOptions.skipAnalysisNotInRules &&
+     metricsIsCompatible(pOldOptions.metrics, pNewOptions.metrics) &&
+     // includeOnly suffers from a backwards compatibility disease

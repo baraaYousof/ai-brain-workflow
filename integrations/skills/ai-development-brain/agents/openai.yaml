@@ -1,0 +1,7 @@
+interface:
+  display_name: "Brain Context Retrieval"
+  short_description: "Retrieve bounded context with one local command"
+  default_prompt: "Use $ai-development-brain to retrieve one minimal CLI context packet before planning this software task."
+
+policy:
+  allow_implicit_invocation: true

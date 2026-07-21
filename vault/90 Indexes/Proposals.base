@@ -1,0 +1,32 @@
+filters:
+  and:
+    - 'file.inFolder("30 Proposals")'
+    - 'file.hasTag("brain/proposal")'
+properties:
+  file.name:
+    displayName: "Proposal"
+  source_run:
+    displayName: "Run"
+views:
+  - type: table
+    name: "Pending"
+    filters:
+      and:
+        - 'status == "proposed"'
+    order:
+      - file.name
+      - scope
+      - project
+      - confidence
+      - source_run
+      - created_at
+  - type: table
+    name: "Resolved"
+    filters:
+      not:
+        - 'status == "proposed"'
+    order:
+      - file.name
+      - status
+      - project
+      - file.mtime

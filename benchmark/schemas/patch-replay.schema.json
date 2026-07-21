@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-dev-brain.invalid/schemas/patch-replay.schema.json",
+  "title": "AI Development Brain unjudged attempt patch replay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "attempt_id",
+    "attempt_manifest_sha256",
+    "base_commit",
+    "replay_head_commit",
+    "patch_applied",
+    "patch_round_trip_identical",
+    "replay_worktree_disposed",
+    "recorded_at",
+    "status",
+    "patch",
+    "acceptance"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "attempt-patch-replay" },
+    "attempt_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "attempt_manifest_sha256": { "$ref": "#/$defs/sha256" },
+    "base_commit": { "$ref": "#/$defs/commit" },
+    "replay_head_commit": { "$ref": "#/$defs/commit" },
+    "patch_applied": { "const": true },
+    "patch_round_trip_identical": { "const": true },
+    "replay_worktree_disposed": { "const": true },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "status": { "$ref": "#/$defs/artifact" },
+    "patch": { "$ref": "#/$defs/artifact" },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted_task", "judge", "authority"],
+      "properties": {
+        "accepted_task": { "const": null },
+        "judge": { "const": null },
+        "authority": { "const": "external-precommitted-judge-not-run" }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

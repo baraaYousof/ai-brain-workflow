@@ -1,0 +1,18 @@
+filters:
+  and:
+    - 'file.inFolder("60 Projects")'
+    - 'file.hasTag("brain/project")'
+properties:
+  file.name:
+    displayName: "Project"
+  architecture:
+    displayName: "Architecture"
+views:
+  - type: table
+    name: "Projects"
+    order:
+      - file.name
+      - status
+      - repository
+      - architecture
+      - file.mtime

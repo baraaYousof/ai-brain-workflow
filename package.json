@@ -1,0 +1,35 @@
+{
+  "name": "ai-dev-brain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ai-brain": "./bin/ai-brain.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "brain": "node bin/ai-brain.mjs",
+    "project:draft": "node scripts/project-draft.mjs",
+    "feature:work": "node scripts/feature-work.mjs",
+    "code:nav": "node scripts/code-nav.mjs",
+    "skills:install": "node scripts/install-skills.mjs",
+    "vault:sync": "node scripts/sync-vault.mjs",
+    "benchmark:qualify": "node scripts/qualify-shakedown.mjs",
+    "benchmark:preflight": "node scripts/preflight-executor.mjs",
+    "benchmark:gateway-preflight": "node scripts/preflight-gateway.mjs",
+    "benchmark:codex-gateway-preflight": "node scripts/preflight-codex-gateway.mjs",
+    "benchmark:codex-tool-loop-preflight": "node scripts/preflight-codex-tool-loop.mjs",
+    "benchmark:map": "node scripts/build-orientation-map.mjs",
+    "benchmark:retrieve": "node scripts/retrieve-orientation.mjs",
+    "validate:vault": "node scripts/validate-vault.mjs",
+    "validate:skills": "node scripts/validate-skills.mjs",
+    "validate:benchmark": "node scripts/validate-benchmark.mjs",
+    "validate": "npm run validate:vault && npm run validate:skills && npm run validate:benchmark",
+    "check:structure": "node scripts/check-repository-structure.mjs",
+    "test:brain": "node --test test/brain/*.test.mjs",
+    "test:unit": "node --test test/benchmark/*.test.mjs test/brain/*.test.mjs",
+    "test": "npm run validate && npm run test:unit"
+  }
+}

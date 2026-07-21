@@ -1,0 +1,127 @@
+{
+  "acceptance_effect": null,
+  "benchmark_evidence_eligible": false,
+  "claim_scope": "integration-capability-only",
+  "codex_package": {
+    "binary_sha256": "a31ae9450a26216eb1e7c53102fd42123dd675974310b0e2ca3aa4cb622a2c15",
+    "cli_version": "0.144.6",
+    "name": "@openai/codex",
+    "package_bytes": 131212687,
+    "package_version": "0.144.6-linux-x64",
+    "sha512": "e04ec49f30a0d0e9c1c42c989f027eaa767058761ed1849caf9b9c2966e7804f6ee3ed17ae95842eaab62a7f639791992bc3038d4ecfac9c05230bac1ce1e3bb"
+  },
+  "codex_solved_task": false,
+  "fixture_hashes": {
+    "expected_patch": {
+      "path": "benchmark/codex-tool-loop-preflight/expected.patch",
+      "sha256": "9b3b0289376697d8d2593be4514127065e38ba844280b645545b3d7910356cda"
+    },
+    "judge": {
+      "path": "benchmark/codex-tool-loop-preflight/judge/check-tool-loop.mjs",
+      "sha256": "91a9e225a413a33247bdd051ac48a66010ad21e155fd4d6a78fcae59913dc6dd"
+    },
+    "message": {
+      "path": "benchmark/codex-tool-loop-preflight/fixture/message.txt",
+      "sha256": "9160d4be34c8695bd172a76c7c7966587ea5a4d991ad22c87b2b91af54aa9ebb"
+    },
+    "task": {
+      "path": "benchmark/codex-tool-loop-preflight/fixture/task.md",
+      "sha256": "4822ea8eef76f2b0964d7679d9cecab673ae3767510a7f70d8b5e4240eeccdda"
+    }
+  },
+  "gateway_dependency": {
+    "configured_request_budget": 2,
+    "default_request_budget": 1,
+    "maximum_request_budget": 2,
+    "policy_id": "offline-model-gateway-preflight-v1",
+    "program_sha256": "bc908e330c7bbbf05e0f80931f03686f224c18e5950320a92fe0f32b99f9b0c4",
+    "registration_sha256": "c923ff6b2d40f3c0a3c391ec7a315a3a36993087548742c76dbe6be69bbb09bd"
+  },
+  "hosted_provider": false,
+  "implementation_files": [
+    {
+      "path": "scripts/preflight-codex-tool-loop.mjs",
+      "sha256": "e6168d718e8855bbd6280314540caff7d65bf97da7785a70ae698e8015970093"
+    },
+    {
+      "path": "src/benchmark/codex-tool-loop-preflight-cli.mjs",
+      "sha256": "5691b690bf01527f5fe96fa7f5759ac3a2196fd96736fcdafa1386cd8c046c43"
+    },
+    {
+      "path": "src/benchmark/codex-tool-loop-preflight-policy.mjs",
+      "sha256": "a1e0333fc408fe1e4688a6b095ba0e575356897263dee76fbb65d4b09e4a2a64"
+    },
+    {
+      "path": "src/benchmark/codex-tool-loop-preflight.mjs",
+      "sha256": "90a83f452290d2a37dc066d8ec96bcfe62b88c7e5a8073cc70ea3d1b68b45629"
+    },
+    {
+      "path": "test/benchmark/codex-tool-loop-adversarial.test.mjs",
+      "sha256": "fd4032f65295523719bc50bcc472fd5c877f8e5531bbef50bed7130fc95940d4"
+    },
+    {
+      "path": "test/benchmark/codex-tool-loop-preflight.test.mjs",
+      "sha256": "4fd15939af951295641379d8ef48b28bd7b76d106de73b9b033a6cdf893c93e5"
+    },
+    {
+      "path": "test/benchmark/codex-tool-loop-services.test.mjs",
+      "sha256": "2c9df920d985be93fd892c8844346f0980fd78287c55e9e3df8c6842069253a8"
+    }
+  ],
+  "kind": "codex-tool-loop-integration-preflight-registration",
+  "platform": "linux/amd64",
+  "policy_id": "codex-tool-loop-integration-preflight-v1",
+  "production_ready": false,
+  "provider_tls": false,
+  "quality_percentage_supported": false,
+  "real_provider_credential": false,
+  "recipes": {
+    "executor": {
+      "base_image": "mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2",
+      "dockerfile": "benchmark/codex-tool-loop-preflight/Dockerfile.executor",
+      "dockerfile_sha256": "2ee6b18e75b48f125ade1e20cb46e2727fe7cf769b7fd5197874f38da73531c5",
+      "platform": "linux/amd64",
+      "program_hashes": [
+        {
+          "path": "benchmark/codex-gateway-preflight/auth-helper.sh",
+          "sha256": "33c4b87df4afc36079cbda26000016966c17436decc079a002c88adf97afea39"
+        },
+        {
+          "path": "benchmark/codex-tool-loop-preflight/run-tool-loop.sh",
+          "sha256": "a34da045b40977b8f7287b8a2e0c0a4fb3dd57f597b23088902ae8cd8c667ac1"
+        }
+      ],
+      "recipe_sha256": "86a14653c43d5c44a47ad427b4924a650d70613047cabd75da0b789e5a5bdedc"
+    },
+    "gateway": {
+      "base_image": "mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2",
+      "dockerfile": "benchmark/gateway-preflight/Dockerfile.gateway",
+      "dockerfile_sha256": "4b0fb998cde82a19ddc2ca5c7777016b5968b792e2e8a4cfbfc14d5178084d3c",
+      "platform": "linux/amd64",
+      "program_hashes": [
+        {
+          "path": "benchmark/gateway-preflight/gateway.mjs",
+          "sha256": "bc908e330c7bbbf05e0f80931f03686f224c18e5950320a92fe0f32b99f9b0c4"
+        }
+      ],
+      "recipe_sha256": "2ceecad67e3e728bf3943d890cb03291122281fba264c61d6b64654562be9537"
+    },
+    "upstream": {
+      "base_image": "mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2",
+      "dockerfile": "benchmark/codex-tool-loop-preflight/Dockerfile.upstream",
+      "dockerfile_sha256": "1d113e706a3b491b3105b69ab6452bed717417a7bf08be65041770f51ea49a9b",
+      "platform": "linux/amd64",
+      "program_hashes": [
+        {
+          "path": "benchmark/codex-tool-loop-preflight/fake-tool-loop-upstream.mjs",
+          "sha256": "3efbfa3906415753db718a6b6a68723e6e15fe9837258d203f1958f2a498287a"
+        }
+      ],
+      "recipe_sha256": "1d2988c968963f9bf9f87626693b00bf8cd04a5a01bf23853f23b76976deef10"
+    }
+  },
+  "record_schema": "benchmark/schemas/codex-tool-loop-integration-preflight.schema.json",
+  "record_schema_sha256": "15629a777e048884207b90d1003d393ace52ed2bc7de05eeecb0c8baf5f3716f",
+  "schema_version": 1,
+  "scripted_tool_loop_only": true
+}

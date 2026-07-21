@@ -1,0 +1,12 @@
+{
+  "claim_scope": "judge-qualification-only",
+  "kind": "public-shakedown-qualification-index",
+  "schema_version": 1,
+  "tasks": [
+    {
+      "package": "tasks/DC-02/task.json",
+      "package_sha256": "7dac769c13d58cdbf1cfafac2883b3efa290b96e339bfa49065045b67bbd3cb1",
+      "task_id": "DC-02"
+    }
+  ]
+}

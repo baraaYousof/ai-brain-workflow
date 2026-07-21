@@ -1,0 +1,33 @@
+{
+	"nodes":[
+		{"id":"0a00000000000001","type":"group","x":-100,"y":-100,"width":1540,"height":420,"label":"Governing contracts","color":"5"},
+		{"id":"0a00000000000002","type":"group","x":-100,"y":400,"width":1540,"height":450,"label":"Cognitive and architectural system","color":"4"},
+		{"id":"0a00000000000003","type":"group","x":-100,"y":930,"width":1540,"height":400,"label":"Evidence loop and implementation gate","color":"3"},
+		{"id":"1a00000000000001","type":"file","x":-40,"y":-40,"width":300,"height":220,"file":"00 System/North Star.md"},
+		{"id":"1a00000000000002","type":"file","x":320,"y":-40,"width":300,"height":220,"file":"10 Architecture/Product Contract.md"},
+		{"id":"1a00000000000003","type":"file","x":680,"y":-40,"width":300,"height":220,"file":"00 System/Safety Contract.md"},
+		{"id":"1a00000000000004","type":"file","x":1040,"y":-40,"width":300,"height":220,"file":"00 System/Evaluation Contract.md"},
+		{"id":"1a00000000000005","type":"file","x":-40,"y":470,"width":300,"height":260,"file":"00 System/Cognitive Loop.md"},
+		{"id":"1a00000000000006","type":"file","x":320,"y":470,"width":300,"height":260,"file":"00 System/Memory Contract.md"},
+		{"id":"1a00000000000007","type":"file","x":680,"y":470,"width":300,"height":260,"file":"10 Architecture/Code Layer Navigator.md"},
+		{"id":"1a00000000000008","type":"file","x":1040,"y":470,"width":300,"height":260,"file":"10 Architecture/Runtime Architecture.md"},
+		{"id":"1a00000000000009","type":"file","x":-40,"y":1000,"width":300,"height":240,"file":"80 Benchmarks/Benchmark Protocol.md"},
+		{"id":"1a0000000000000a","type":"file","x":320,"y":1000,"width":300,"height":240,"file":"80 Benchmarks/Existing Repository Pilot.md"},
+		{"id":"1a0000000000000b","type":"file","x":680,"y":1000,"width":300,"height":240,"file":"80 Benchmarks/Reviews/Fable Review 2026-07-18.md"},
+		{"id":"1a0000000000000c","type":"text","x":1040,"y":1000,"width":300,"height":240,"color":"2","text":"# Held-out gate\n\nLock mapper + retriever\n\nAuthor unseen tasks afterward\n\nFreeze judges, budgets, model, image, pricing\n\nOnly then run evidence pairs"}
+	],
+	"edges":[
+		{"id":"2a00000000000001","fromNode":"1a00000000000001","fromSide":"right","toNode":"1a00000000000002","toSide":"left","toEnd":"arrow","label":"defines value"},
+		{"id":"2a00000000000002","fromNode":"1a00000000000003","fromSide":"right","toNode":"1a00000000000004","toSide":"left","toEnd":"arrow","label":"constrains evidence"},
+		{"id":"2a00000000000003","fromNode":"1a00000000000002","fromSide":"bottom","toNode":"1a00000000000005","toSide":"top","toEnd":"arrow","label":"drives operations"},
+		{"id":"2a00000000000004","fromNode":"1a00000000000005","fromSide":"right","toNode":"1a00000000000006","toSide":"left","toEnd":"arrow","label":"reads and proposes"},
+		{"id":"2a00000000000005","fromNode":"1a00000000000006","fromSide":"right","toNode":"1a00000000000007","toSide":"left","toEnd":"arrow","label":"governs derived graph"},
+		{"id":"2a00000000000006","fromNode":"1a00000000000004","fromSide":"bottom","toNode":"1a00000000000008","toSide":"top","toEnd":"arrow","label":"gates implementation"},
+		{"id":"2a00000000000007","fromNode":"1a00000000000008","fromSide":"left","toNode":"1a00000000000006","toSide":"right","toEnd":"arrow","label":"curates"},
+		{"id":"2a00000000000008","fromNode":"1a00000000000003","fromSide":"bottom","toNode":"1a00000000000008","toSide":"top","toEnd":"arrow","label":"limits execution"},
+		{"id":"2a00000000000009","fromNode":"1a00000000000004","fromSide":"bottom","toNode":"1a00000000000009","toSide":"top","toEnd":"arrow","label":"defines evidence"},
+		{"id":"2a0000000000000a","fromNode":"1a00000000000009","fromSide":"right","toNode":"1a0000000000000a","toSide":"left","toEnd":"arrow","label":"registers shakedown"},
+		{"id":"2a0000000000000b","fromNode":"1a0000000000000b","fromSide":"left","toNode":"1a00000000000009","toSide":"right","toEnd":"arrow","label":"challenges"},
+		{"id":"2a0000000000000c","fromNode":"1a0000000000000a","fromSide":"right","toNode":"1a0000000000000c","toSide":"left","toEnd":"arrow","label":"calibrates then locks"}
+	]
+}

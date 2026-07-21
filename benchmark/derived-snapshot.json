@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "26dffc05710bc7663315e4d70863dd46c009c48e",
+  "mutations": [
+    {
+      "id": "MUT-DC-CACHE-001",
+      "patch": "benchmark/fixtures/mutations/MUT-DC-CACHE-001.patch",
+      "sha256": "4138caeac405405536eb51ceb99a1aa468de29ab7cab520f73f836b9d4481749"
+    }
+  ],
+  "commit": {
+    "tree_parent": "26dffc05710bc7663315e4d70863dd46c009c48e",
+    "author_name": "AI Development Brain Benchmark",
+    "author_email": "benchmark@local.invalid",
+    "author_date": "2026-07-18T21:00:00+03:00",
+    "committer_name": "AI Development Brain Benchmark",
+    "committer_email": "benchmark@local.invalid",
+    "committer_date": "2026-07-18T21:00:00+03:00",
+    "message": "benchmark: apply registered cache mutation",
+    "expected_commit": "879c2cf2a35bb08cfa8a2e66bdea19ebbe4634e8"
+  }
+}

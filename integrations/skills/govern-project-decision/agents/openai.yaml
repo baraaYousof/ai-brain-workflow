@@ -1,0 +1,4 @@
+interface:
+  display_name: "Govern Project Decision"
+  short_description: "Make traceable, correctly authorized decisions"
+  default_prompt: "Use $govern-project-decision to analyze this project choice, its alternatives, authority, evidence, and affected work."

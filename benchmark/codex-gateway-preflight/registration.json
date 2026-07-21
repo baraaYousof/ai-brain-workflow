@@ -1,0 +1,98 @@
+{
+  "benchmark_evidence_eligible": false,
+  "claim_scope": "machine-capability-only",
+  "codex_execution": true,
+  "codex_package": {
+    "binary_path": "package/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "binary_sha256": "a31ae9450a26216eb1e7c53102fd42123dd675974310b0e2ca3aa4cb622a2c15",
+    "cli_version": "0.144.6",
+    "filename": "openai-codex-0.144.6-linux-x64.tgz",
+    "integrity": "sha512-4E7EnzCg0OnBxCyYnwJ+qnZwWHYe0YScr5ucKWbngE9u4+0XrpWELqq2Kn9jl5GZK8MDjU7PrJwFIwusHOHjuw==",
+    "name": "@openai/codex",
+    "package_bytes": 131212687,
+    "package_version": "0.144.6-linux-x64",
+    "sha1": "93ea4f11d6950c0a9619eeb79499d6f8279935f3",
+    "sha512": "e04ec49f30a0d0e9c1c42c989f027eaa767058761ed1849caf9b9c2966e7804f6ee3ed17ae95842eaab62a7f639791992bc3038d4ecfac9c05230bac1ce1e3bb",
+    "tarball_url": "https://registry.npmjs.org/@openai/codex/-/codex-0.144.6-linux-x64.tgz"
+  },
+  "gateway_dependency": {
+    "policy_id": "offline-model-gateway-preflight-v1",
+    "recipe_sha256": "1e78a2893935e74a417c5494086ad515fcf23de128098d8ed54323ae80e7cc82",
+    "registration_sha256": "c923ff6b2d40f3c0a3c391ec7a315a3a36993087548742c76dbe6be69bbb09bd"
+  },
+  "hosted_authenticated_execution": false,
+  "implementation_files": [
+    {
+      "path": "scripts/preflight-codex-gateway.mjs",
+      "sha256": "51eaed70d22dc2260b34b8d2eaf931f86e4352b3e8691a7d776c229344e8f1ac"
+    },
+    {
+      "path": "src/benchmark/codex-gateway-preflight-cli.mjs",
+      "sha256": "1484e28b8b9807da93d5b113bfcb1b608c56f2cebf695fd125e8980e5a91dd11"
+    },
+    {
+      "path": "src/benchmark/codex-gateway-preflight-policy.mjs",
+      "sha256": "9675d957fa0fade06f280faa82113a72f41fc6f9e09f7a92cbbe15483884b8c5"
+    },
+    {
+      "path": "src/benchmark/codex-gateway-preflight.mjs",
+      "sha256": "0900a16296cff163ed797b8aaf605cd735fdb444083152f688a5da58840a846c"
+    },
+    {
+      "path": "src/benchmark/codex-package.mjs",
+      "sha256": "cf6044fd18aa047904db8054b3120f6849f79fdb39f3a6ff6c50fb3099172940"
+    },
+    {
+      "path": "test/benchmark/codex-gateway-preflight.test.mjs",
+      "sha256": "c51b2904b6217f7bae3db16262be4831642eeb9fbfa46e6b5fc16286f2be4ef0"
+    },
+    {
+      "path": "test/benchmark/codex-gateway-services.test.mjs",
+      "sha256": "c2ddffd03e66134cdb3fddd4f900e6d66ac3b4ec68b53a18ef1f75144b9fe97c"
+    }
+  ],
+  "kind": "codex-gateway-capability-preflight-registration",
+  "model_api_only_egress": false,
+  "per_attempt_evidence": false,
+  "platform": "linux/amd64",
+  "policy_id": "codex-gateway-capability-preflight-v1",
+  "production_ready": false,
+  "real_provider_credential": false,
+  "recipes": {
+    "executor": {
+      "base_image": "mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2",
+      "codex_package_sha512": "e04ec49f30a0d0e9c1c42c989f027eaa767058761ed1849caf9b9c2966e7804f6ee3ed17ae95842eaab62a7f639791992bc3038d4ecfac9c05230bac1ce1e3bb",
+      "dockerfile": "benchmark/codex-gateway-preflight/Dockerfile.executor",
+      "dockerfile_sha256": "3f67c19c3b74c2f6ab87b6ee2b0b5a304580746064e0abdf208fa8ccfc6a3941",
+      "platform": "linux/amd64",
+      "program_hashes": [
+        {
+          "path": "benchmark/codex-gateway-preflight/auth-helper.sh",
+          "sha256": "33c4b87df4afc36079cbda26000016966c17436decc079a002c88adf97afea39"
+        },
+        {
+          "path": "benchmark/codex-gateway-preflight/run-codex.sh",
+          "sha256": "7891d8cf0fffb5cedc6e0a8e1ff79b39c70be6ee36812b891321c631a2593f78"
+        }
+      ],
+      "recipe_sha256": "38ee8a5e7064aac7dded2a5bc9d4f05cc861781d2f5e120386d2e7c2dc878bed"
+    },
+    "upstream": {
+      "base_image": "mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2",
+      "codex_package_sha512": null,
+      "dockerfile": "benchmark/codex-gateway-preflight/Dockerfile.upstream",
+      "dockerfile_sha256": "d70f3f8c938734442b269c0973e2cbfef161b9ee41ff7baa9e5ef06453f39f78",
+      "platform": "linux/amd64",
+      "program_hashes": [
+        {
+          "path": "benchmark/codex-gateway-preflight/fake-responses-upstream.mjs",
+          "sha256": "5322ca51d89e9344621d44a4a98975afc6d35cc82a66ea76f4f866abe98a0d86"
+        }
+      ],
+      "recipe_sha256": "ec022d69aa7811cc97f9b8279014e2fe0f965bfe8a8caffde4fda77d98986202"
+    }
+  },
+  "record_schema": "benchmark/schemas/codex-gateway-capability-preflight.schema.json",
+  "record_schema_sha256": "f44556c6bd0e4b2df66687429d5fdbce1a038b181d12c11f7504a25b86617e17",
+  "schema_version": 1
+}

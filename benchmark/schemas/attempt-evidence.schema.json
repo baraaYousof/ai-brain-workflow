@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-dev-brain.invalid/schemas/attempt-evidence.schema.json",
+  "title": "AI Development Brain unjudged executor-attempt evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "evidence_eligible",
+    "attempt",
+    "execution",
+    "worktree",
+    "acceptance"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "unjudged-executor-attempt" },
+    "evidence_eligible": { "type": "boolean" },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt_id",
+        "benchmark_id",
+        "task_id",
+        "condition",
+        "repetition",
+        "base_commit",
+        "recorded_at"
+      ],
+      "properties": {
+        "attempt_id": { "$ref": "#/$defs/portableId" },
+        "benchmark_id": { "$ref": "#/$defs/portableId" },
+        "task_id": { "$ref": "#/$defs/portableId" },
+        "condition": { "enum": ["A", "B"] },
+        "repetition": { "type": "integer", "minimum": 1 },
+        "base_commit": { "$ref": "#/$defs/commit" },
+        "recorded_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "exit_code",
+        "signal",
+        "thread_id",
+        "terminal_event",
+        "event_count",
+        "event_counts",
+        "unknown_event_types",
+        "error_events",
+        "usage",
+        "usage_unknown_fields",
+        "usage_anomalies",
+        "duration_ms",
+        "stderr",
+        "stderr_truncated",
+        "termination_forced",
+        "executor_result",
+        "invocation",
+        "raw_jsonl"
+      ],
+      "properties": {
+        "status": { "enum": ["completed", "failed", "timed_out"] },
+        "exit_code": { "type": ["integer", "null"] },
+        "signal": { "type": ["string", "null"] },
+        "thread_id": { "type": ["string", "null"] },
+        "terminal_event": { "type": ["string", "null"] },
+        "event_count": { "type": "integer", "minimum": 0 },
+        "event_counts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "unknown_event_types": { "type": "array", "items": { "type": "string" } },
+        "error_events": { "type": "array", "items": { "type": "object" } },
+        "usage": { "type": ["object", "null"] },
+        "usage_unknown_fields": { "type": "array", "items": { "type": "string" } },
+        "usage_anomalies": { "type": "array", "items": { "type": "object" } },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "stderr": { "type": "string" },
+        "stderr_truncated": { "type": "boolean" },
+        "termination_forced": { "type": "boolean" },
+        "executor_result": { "type": "object" },
+        "invocation": { "type": "object" },
+        "raw_jsonl": { "$ref": "#/$defs/artifact" }
+      }
+    },
+    "worktree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_commit",
+        "head_commit",
+        "capture_mutated_index_with_intent_to_add",
+        "status",
+        "patch"
+      ],
+      "properties": {
+        "base_commit": { "$ref": "#/$defs/commit" },
+        "head_commit": { "$ref": "#/$defs/commit" },
+        "capture_mutated_index_with_intent_to_add": { "const": true },
+        "status": { "$ref": "#/$defs/artifact" },
+        "patch": { "$ref": "#/$defs/artifact" }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted_task", "judge", "authority"],
+      "properties": {
+        "accepted_task": { "const": null },
+        "judge": { "const": null },
+        "authority": { "const": "external-precommitted-judge-not-run" }
+      }
+    }
+  },
+  "$defs": {
+    "portableId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

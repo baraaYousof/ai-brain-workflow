@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assure Software Quality"
+  short_description: "Select relevant checks and expose evidence gaps"
+  default_prompt: "Use $assure-software-quality to select and run the relevant quality checks without overstating what they prove."

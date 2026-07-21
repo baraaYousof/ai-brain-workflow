@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deliver Software Feature"
+  short_description: "Deliver one feature with bounded evidence"
+  default_prompt: "Use $deliver-software-feature to deliver one planned feature with bounded tasks, critical review, reported evidence, repair limits, and a maintainable handoff."

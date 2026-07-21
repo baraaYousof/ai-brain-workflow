@@ -1,0 +1,40 @@
+filters:
+  and:
+    - 'file.inFolder("40 Memories")'
+    - 'file.hasTag("brain/memory")'
+properties:
+  file.name:
+    displayName: "Memory"
+  memory_class:
+    displayName: "Class"
+  project:
+    displayName: "Project"
+  verified_at:
+    displayName: "Verified"
+views:
+  - type: table
+    name: "Active Memories"
+    filters:
+      and:
+        - 'status == "active"'
+    order:
+      - file.name
+      - memory_class
+      - scope
+      - project
+      - confidence
+      - verified_at
+      - file.mtime
+  - type: table
+    name: "Needs Attention"
+    filters:
+      or:
+        - 'status == "stale"'
+        - 'status == "quarantined"'
+        - 'status == "proposed"'
+    order:
+      - file.name
+      - status
+      - project
+      - confidence
+      - file.mtime

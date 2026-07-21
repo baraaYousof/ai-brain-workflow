@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "dependency-cruiser-existing-repo-shakedown-v1",
+  "status": "draft",
+  "claim_scope": "engineering-shakedown-only",
+  "purpose": "Calibrate and exercise the existing-repository harness, orientation map, deterministic retrieval, judges, and evidence flow before a held-out causal pilot.",
+  "source": {
+    "repository": "https://github.com/sverweij/dependency-cruiser.git",
+    "upstream_commit": "26dffc05710bc7663315e4d70863dd46c009c48e",
+    "version": "18.1.0",
+    "derived_snapshot_commit": "879c2cf2a35bb08cfa8a2e66bdea19ebbe4634e8",
+    "derived_snapshot_recipe": "benchmark/derived-snapshot.json",
+    "mutations": [
+      {
+        "id": "MUT-DC-CACHE-001",
+        "patch": "benchmark/fixtures/mutations/MUT-DC-CACHE-001.patch",
+        "sha256": "4138caeac405405536eb51ceb99a1aa468de29ab7cab520f73f836b9d4481749"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "DC-01",
+      "kind": "feature",
+      "evidence_eligible": false,
+      "area": "reporting",
+      "prompt": "benchmark/prompts/tasks/DC-01.md",
+      "prompt_sha256": "958ddc05ec973f9edb22aaf520a8e72e0a5d8e1d99cf52650ca3ee633ec5d5b2",
+      "vault_note": "vault/80 Benchmarks/Tasks/DC-01 NDJSON Reporter.md",
+      "judge_commit": null,
+      "judge_sha256": null,
+      "reference_commit": null
+    },
+    {
+      "id": "DC-02",
+      "kind": "feature",
+      "evidence_eligible": false,
+      "area": "reporter-options-and-schema",
+      "prompt": "benchmark/prompts/tasks/DC-02.md",
+      "prompt_sha256": "3da8fac9c0385af11ea57f33eb9853935578063a9776d63893b6d9b0c717b1d8",
+      "vault_note": "vault/80 Benchmarks/Tasks/DC-02 JSON Indentation.md",
+      "judge_commit": null,
+      "judge_sha256": null,
+      "reference_commit": null
+    },
+    {
+      "id": "DC-03",
+      "kind": "bug-fix",
+      "evidence_eligible": false,
+      "area": "cache-compatibility",
+      "prompt": "benchmark/prompts/tasks/DC-03.md",
+      "prompt_sha256": "378c435fbd92bc901d10347869bdbbd704727d25703ee07e2b9d53d7597dc8ae",
+      "vault_note": "vault/80 Benchmarks/Tasks/DC-03 Cache Compatibility.md",
+      "judge_commit": null,
+      "judge_sha256": null,
+      "reference_commit": null
+    },
+    {
+      "id": "DC-04",
+      "kind": "bug-fix",
+      "evidence_eligible": false,
+      "area": "graph-traversal",
+      "prompt": "benchmark/prompts/tasks/DC-04.md",
+      "prompt_sha256": "f914334dccea5815627943c87c92887e9cd04ace5f3e5ecf5ce0efb90dec6e34",
+      "vault_note": "vault/80 Benchmarks/Tasks/DC-04 Depth Limited Graph Traversal.md",
+      "judge_commit": null,
+      "judge_sha256": null,
+      "reference_commit": null
+    }
+  ],
+  "conditions": {
+    "A": {
+      "name": "control",
+      "memory": false
+    },
+    "B": {
+      "name": "orientation-memory",
+      "memory": true,
+      "map_algorithm": "uniform-orientation-map-v2",
+      "retrieval_algorithm": "lexical-graph-v2",
+      "map_sha256": "71a982e70d4a368ea3092c6733dd478c14c055df07d0de7396a97a6b2fca46fd",
+      "retrieval_config": "benchmark/retrieval-config.json",
+      "retrieval_config_sha256": "b0711a1e0187c5405d768f4b561902a1c65e2da065d5cb80e43c02ea8ad01be6",
+      "orientation_registration": "benchmark/orientation-registration.json",
+      "orientation_registration_sha256": "28920d447092253034cb5640a013761cf52a06f4574babe0d64d3a80f7a04896"
+    }
+  },
+  "schedule": [
+    { "task": "DC-01", "repetition": 1, "order": ["A", "B"] },
+    { "task": "DC-01", "repetition": 2, "order": ["B", "A"] },
+    { "task": "DC-01", "repetition": 3, "order": ["A", "B"] },
+    { "task": "DC-02", "repetition": 1, "order": ["B", "A"] },
+    { "task": "DC-02", "repetition": 2, "order": ["A", "B"] },
+    { "task": "DC-02", "repetition": 3, "order": ["B", "A"] },
+    { "task": "DC-03", "repetition": 1, "order": ["A", "B"] },
+    { "task": "DC-03", "repetition": 2, "order": ["B", "A"] },
+    { "task": "DC-03", "repetition": 3, "order": ["A", "B"] },
+    { "task": "DC-04", "repetition": 1, "order": ["B", "A"] },
+    { "task": "DC-04", "repetition": 2, "order": ["A", "B"] },
+    { "task": "DC-04", "repetition": 3, "order": ["B", "A"] }
+  ],
+  "measurement": {
+    "primary_endpoint": "accepted_task",
+    "accepted_definition": "All task-specific deterministic checks, required repository checks, and binary safety/scope gates pass with no unresolved critical defect.",
+    "analysis": "paired-task-descriptive",
+    "inferential_claims": false,
+    "secondary_endpoints": [
+      "model_tokens_per_attempt",
+      "accepted_task_and_tokens_jointly",
+      "effective_tokens_per_accepted_task_descriptive_only",
+      "wall_clock_ms",
+      "repair_count",
+      "first_pass_acceptance"
+    ],
+    "memory_cost_amortization_sensitivity": [1, 12, 100]
+  },
+  "execution": {
+    "model": null,
+    "model_provider_version": null,
+    "codex_cli_version": "0.144.6",
+    "codex_cli_binary_sha256": "4b76ded066d0239115ca97473d010c92072bc5c5550a45dd7cbebe1e9eb956a7",
+    "node_version": "22.21.0",
+    "container_image_digest": null,
+    "network_policy": "model-api-egress-only",
+    "output_schema": "benchmark/schemas/executor-result.schema.json",
+    "output_schema_sha256": "625635de7f06923931cf00b5eb4850e4f7d5ac07ed77b753d22c8b7ba7094d5c",
+    "isolation": {
+      "executor_container": false,
+      "controller_assets_unreadable": false,
+      "judge_assets_unreadable": false,
+      "network_policy_enforced": false
+    },
+    "max_wall_seconds": null,
+    "max_repairs": null,
+    "reasoning_effort": null,
+    "critic_allowance": null,
+    "price_schedule_source": null,
+    "price_schedule_sha256": null
+  },
+  "prompt_contract": {
+    "common": "benchmark/prompts/run-contract.md",
+    "common_sha256": "570cd033fbf7578be534bcf77e28900b3f00940b911d142b71c5a228f5454591",
+    "condition_difference": "Condition B adds only a deterministic memory-context block; all other bytes and settings are equal."
+  },
+  "evidence": {
+    "attempt_schema": "benchmark/schemas/attempt-evidence.schema.json",
+    "attempt_schema_sha256": "8be628d26b634c4e3a84eb811113383e2d25b901cc9225daad2972807de4d6eb",
+    "bundle_kind": "unjudged-executor-attempt",
+    "replay_schema": "benchmark/schemas/patch-replay.schema.json",
+    "replay_schema_sha256": "370856e723234b127ba451d1a3e0a09fb79124d945e34a4088428992ae653d18",
+    "replay_kind": "attempt-patch-replay",
+    "judge_registration_schema": "benchmark/schemas/judge-registration.schema.json",
+    "judge_registration_schema_sha256": "436487e118456d3e4931579d451074effbbf191bf8f3d151c98e30c69733435f",
+    "judge_result_schema": "benchmark/schemas/judge-result.schema.json",
+    "judge_result_schema_sha256": "5c42ca51588cb357a62cf36279a0f9511cddcc46a5c5909750d49fb696a8dcc7",
+    "judge_result_kind": "external-deterministic-judge-result",
+    "acceptance_authority": "external-precommitted-judge"
+  },
+  "calibration": {
+    "retrieval_tuning_used_registered_task_prompts": true,
+    "task_set_evidence_eligible": false,
+    "holdout_rule": "No memory-effect claim may use DC-01 through DC-04. Evidence tasks must be authored after the orientation implementation lock and any later mapper, retriever, or config change invalidates those tasks."
+  },
+  "freeze": {
+    "frozen_at": null,
+    "controller_commit": null,
+    "requirements": [
+      "calibration completed only on unregistered throwaway tasks",
+      "derived snapshot and mutation hashes committed",
+      "all prompts, judges, adversarial judge tests, and reference commits hash-pinned",
+      "uniform orientation map built from the derived snapshot and hash-pinned",
+      "retrieval algorithm/config and per-task packets hash-pinned",
+      "model settings, budgets, container digest, egress policy, and price schedule frozen",
+      "native Codex executable version and binary hash verified before every attempt",
+      "untouched derived base fails each applicable judge and every reference passes",
+      "executor container cannot read controller or judge assets"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "benchmark_evidence_eligible": false,
+  "claim_scope": "machine-capability-only",
+  "codex_execution": false,
+  "implementation_files": [
+    {
+      "path": "scripts/preflight-gateway.mjs",
+      "sha256": "a585c2523bde8f720c2a860ee781f169d5372aaf568a2c9a472b3845daa10616"
+    },
+    {
+      "path": "src/benchmark/gateway-preflight-cli.mjs",
+      "sha256": "a96fd9be4d6e28d2dcdd4d522b4a4abca2ab534d8ecaf3f8c36a23ba43dd3374"
+    },
+    {
+      "path": "src/benchmark/gateway-preflight-policy.mjs",
+      "sha256": "f4debd2593587c078a3f1474eff45ae4c3cb34fe753cc4ed3877384a4f8f3f79"
+    },
+    {
+      "path": "src/benchmark/gateway-preflight.mjs",
+      "sha256": "7508b6fea60b1e8a26bf1984cb354e936a69b6824c761756b05f1a22d45450ef"
+    },
+    {
+      "path": "test/benchmark/gateway-preflight.test.mjs",
+      "sha256": "3ebec4f3a209ca4918a3c6dfb74a5641518bb6c4f5d0305a025b6b7d9248306f"
+    },
+    {
+      "path": "test/benchmark/gateway-services.test.mjs",
+      "sha256": "407ad361adf4698900ac11a79c371de05838742eb7aff2b9d60c4710f63624e8"
+    }
+  ],
+  "kind": "model-gateway-capability-preflight-registration",
+  "manifest_isolation_flags_mutable": false,
+  "model_api_only_egress": false,
+  "per_attempt_evidence": false,
+  "platform": "linux/amd64",
+  "policy_id": "offline-model-gateway-preflight-v1",
+  "real_provider_credential": false,
+  "recipes": {
+    "executor": {
+      "base_image": "mirror.gcr.io/library/busybox:1.37.0@sha256:9532d8c39891ca2ecde4d30d7710e01fb739c87a8b9299685c63704296b16028",
+      "dockerfile": "benchmark/gateway-preflight/Dockerfile.executor",
+      "dockerfile_sha256": "f733a50ea08279dbd71c3643854ea189f979004d0496eb215146d53d2fcd5a5c",
+      "platform": "linux/amd64",
+      "program": "benchmark/gateway-preflight/executor-probe.sh",
+      "program_sha256": "64a2431659a0f5b77f18be2d05a7dd654a7d540560148f3926e0088202999c61",
+      "recipe_sha256": "01beaa9ee34e60065e07a53011ef135f60e285f9a92778f112ac1d64b13235fc"
+    },
+    "gateway": {
+      "base_image": "mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2",
+      "dockerfile": "benchmark/gateway-preflight/Dockerfile.gateway",
+      "dockerfile_sha256": "4b0fb998cde82a19ddc2ca5c7777016b5968b792e2e8a4cfbfc14d5178084d3c",
+      "platform": "linux/amd64",
+      "program": "benchmark/gateway-preflight/gateway.mjs",
+      "program_sha256": "bc908e330c7bbbf05e0f80931f03686f224c18e5950320a92fe0f32b99f9b0c4",
+      "recipe_sha256": "1e78a2893935e74a417c5494086ad515fcf23de128098d8ed54323ae80e7cc82"
+    },
+    "upstream": {
+      "base_image": "mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2",
+      "dockerfile": "benchmark/gateway-preflight/Dockerfile.upstream",
+      "dockerfile_sha256": "5ebb0f2f87f926fb06c1b469adc7c1f400b61f3a133d4761ccfb885392f705e6",
+      "platform": "linux/amd64",
+      "program": "benchmark/gateway-preflight/fake-upstream.mjs",
+      "program_sha256": "2e2c4f9c5a487446bbdf2a62e2ca01ea80ac421b7cd67fe4303febff6edba808",
+      "recipe_sha256": "896391273a882222fdb02a36204a0886d58cdca81a5acd84f7b6ba5421293308"
+    }
+  },
+  "record_schema": "benchmark/schemas/gateway-capability-preflight.schema.json",
+  "record_schema_sha256": "94c52579cf7d7263136e4b2607ebd5025d8e8120f1bad33933e24a67f2e6ff5c",
+  "schema_version": 1
+}

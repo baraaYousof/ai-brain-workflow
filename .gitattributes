@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.base text eol=lf
+*.canvas text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.patch text eol=lf
+
+# Shakedown patches and judges are hash-pinned byte assets.
+benchmark/shakedown/** -text

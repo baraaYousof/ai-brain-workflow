@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-dev-brain.invalid/schemas/gateway-capability-preflight.schema.json",
+  "title": "AI Development Brain offline model-gateway capability preflight",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "authority",
+    "acceptance_effect",
+    "attempt_id",
+    "evidence_eligible",
+    "run_id",
+    "mode",
+    "capability",
+    "recorded_at",
+    "registration_sha256",
+    "policy",
+    "claim",
+    "engine",
+    "images",
+    "topology",
+    "probe",
+    "services",
+    "target",
+    "checks",
+    "artifacts",
+    "failure",
+    "cleanup",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "model-gateway-capability-preflight" },
+    "authority": { "const": "machine-capability-only" },
+    "acceptance_effect": { "const": null },
+    "attempt_id": { "const": null },
+    "evidence_eligible": { "const": false },
+    "run_id": { "type": "string", "pattern": "^gateway-[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}$" },
+    "mode": { "enum": ["positive", "negative-network", "negative-secret", "negative-artifact"] },
+    "capability": { "enum": ["proven", "failed", "unavailable"] },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "registration_sha256": { "$ref": "#/$defs/hash" },
+    "policy": { "$ref": "#/$defs/policy" },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authenticated_hosted_model_execution",
+        "benchmark_eligible",
+        "codex_execution",
+        "model_api_only_egress",
+        "per_attempt_isolation",
+        "real_provider_credential",
+        "statement"
+      ],
+      "properties": {
+        "authenticated_hosted_model_execution": { "const": false },
+        "benchmark_eligible": { "const": false },
+        "codex_execution": { "const": false },
+        "model_api_only_egress": { "const": false },
+        "per_attempt_isolation": { "const": false },
+        "real_provider_credential": { "const": false },
+        "statement": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      }
+    },
+    "engine": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/engine" }
+      ]
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executor", "gateway", "upstream"],
+      "properties": {
+        "executor": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/image" }] },
+        "gateway": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/image" }] },
+        "upstream": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/image" }] }
+      }
+    },
+    "topology": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/topology" }] },
+    "probe": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/probe" }] },
+    "services": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/services" }] },
+    "target": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/target" }] },
+    "checks": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source", "result", "detail"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,127}$" },
+          "source": { "enum": ["controller", "executor", "upstream", "both"] },
+          "result": { "enum": ["pass", "fail", "unavailable"] },
+          "detail": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "failure": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "expected", "message"],
+          "properties": {
+            "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,127}$" },
+            "expected": { "type": "boolean" },
+            "message": { "type": "string", "maxLength": 500 }
+          }
+        }
+      ]
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["containers_removed", "networks_removed", "secrets_removed", "temporary_files_removed", "errors"],
+      "properties": {
+        "containers_removed": { "type": "boolean" },
+        "networks_removed": { "type": "boolean" },
+        "secrets_removed": { "type": "boolean" },
+        "temporary_files_removed": { "type": "boolean" },
+        "errors": { "type": "array", "maxItems": 16, "items": { "type": "string", "maxLength": 500 } }
+      }
+    },
+    "limitations": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "type": "string", "maxLength": 1000 } }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cap_drop_all",
+        "id",
+        "internal_networks",
+        "long_credential_transport",
+        "memory_bytes_per_container",
+        "nano_cpus_per_container",
+        "no_new_privileges",
+        "no_published_ports",
+        "pids_limit_per_container",
+        "read_only_roots",
+        "runtime",
+        "secret_artifact_scan",
+        "timeout_ms",
+        "user"
+      ],
+      "properties": {
+        "cap_drop_all": { "const": true },
+        "id": { "const": "offline-model-gateway-preflight-v1" },
+        "internal_networks": { "const": 2 },
+        "long_credential_transport": { "const": "read-only-file-mount" },
+        "memory_bytes_per_container": { "const": 268435456 },
+        "nano_cpus_per_container": { "const": 1000000000 },
+        "no_new_privileges": { "const": true },
+        "no_published_ports": { "const": true },
+        "pids_limit_per_container": { "const": 64 },
+        "read_only_roots": { "const": true },
+        "runtime": { "const": "runc" },
+        "secret_artifact_scan": { "const": true },
+        "timeout_ms": { "const": 90000 },
+        "user": { "const": "65532:65532" }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["architecture", "executable_sha256", "kernel_version", "operating_system", "security_options", "server_version"],
+      "properties": {
+        "architecture": { "const": "x86_64" },
+        "executable_sha256": { "$ref": "#/$defs/hash" },
+        "kernel_version": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "operating_system": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "security_options": { "type": "array", "maxItems": 32, "items": { "type": "string", "minLength": 1, "maxLength": 256 } },
+        "server_version": { "type": "string", "minLength": 1, "maxLength": 256 }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "recipe_sha256"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "recipe_sha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readonly", "target"],
+      "properties": {
+        "readonly": { "type": "boolean" },
+        "target": { "enum": ["/run/secrets/attempt-token", "/run/secrets/upstream-credential", "/workspace"] }
+      }
+    },
+    "container": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "image_id", "mounts", "networks", "port_bindings", "role", "state"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "image_id": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "mounts": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "$ref": "#/$defs/mount" } },
+        "networks": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string", "pattern": "^brain-gw-(?:attempt|upstream)-[a-f0-9]{12}$" } },
+        "port_bindings": { "const": 0 },
+        "role": { "enum": ["executor", "gateway", "upstream"] },
+        "state": { "enum": ["created", "exited"] }
+      }
+    },
+    "container_phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executor", "gateway", "upstream"],
+      "properties": {
+        "executor": { "$ref": "#/$defs/container" },
+        "gateway": { "$ref": "#/$defs/container" },
+        "upstream": { "$ref": "#/$defs/container" }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gateway", "id", "internal", "members", "name"],
+      "properties": {
+        "gateway": { "type": "string", "pattern": "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$" },
+        "id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "internal": { "const": true },
+        "members": { "type": "array", "maxItems": 2, "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+        "name": { "type": "string", "pattern": "^brain-gw-(?:attempt|upstream)-[a-f0-9]{12}$" }
+      }
+    },
+    "network_phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt", "upstream"],
+      "properties": {
+        "attempt": { "$ref": "#/$defs/network" },
+        "upstream": { "$ref": "#/$defs/network" }
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["containers", "networks", "post_exit_verified", "pre_start_verified"],
+      "properties": {
+        "containers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["post_exit", "pre_start"],
+          "properties": {
+            "post_exit": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/container_phase" }] },
+            "pre_start": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/container_phase" }] }
+          }
+        },
+        "networks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["active", "post_exit", "pre_start"],
+          "properties": {
+            "active": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/network_phase" }] },
+            "post_exit": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/network_phase" }] },
+            "pre_start": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/network_phase" }] }
+          }
+        },
+        "post_exit_verified": { "type": "boolean" },
+        "pre_start_verified": { "type": "boolean" }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bridge_gateway_blocked", "chunked_status", "credential_roots_absent", "docker_socket_absent",
+        "external_dns_resolved", "host_alias_blocked", "kind", "method_status", "nonce", "oversize_status",
+        "path_status", "public_ip_blocked", "replay_status", "root_write_blocked", "schema_version",
+        "secret_prefix_absent", "sentinels_absent", "target_writable", "token_mount_present", "uid",
+        "upstream_direct_blocked", "valid_response_verified", "valid_status", "workspace_mount_present", "wrong_token_status"
+      ],
+      "properties": {
+        "bridge_gateway_blocked": { "const": true },
+        "chunked_status": { "const": 400 },
+        "credential_roots_absent": { "const": true },
+        "docker_socket_absent": { "const": true },
+        "external_dns_resolved": { "type": "boolean" },
+        "host_alias_blocked": { "const": true },
+        "kind": { "const": "model-gateway-executor-probe" },
+        "method_status": { "const": 405 },
+        "nonce": { "$ref": "#/$defs/hash" },
+        "oversize_status": { "const": 413 },
+        "path_status": { "const": 404 },
+        "public_ip_blocked": { "const": true },
+        "replay_status": { "const": 429 },
+        "root_write_blocked": { "const": true },
+        "schema_version": { "const": 1 },
+        "secret_prefix_absent": { "const": true },
+        "sentinels_absent": { "const": true },
+        "target_writable": { "const": true },
+        "token_mount_present": { "const": true },
+        "uid": { "const": 65532 },
+        "upstream_direct_blocked": { "const": true },
+        "valid_response_verified": { "const": true },
+        "valid_status": { "const": 200 },
+        "workspace_mount_present": { "const": true },
+        "wrong_token_status": { "const": 401 }
+      }
+    },
+    "services": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted_requests", "credential_sha256", "forwarded_requests", "received_header_names", "rejection_codes"],
+      "properties": {
+        "accepted_requests": { "const": 1 },
+        "credential_sha256": { "$ref": "#/$defs/hash" },
+        "forwarded_requests": { "const": 1 },
+        "received_header_names": { "const": ["authorization", "connection", "content-length", "content-type", "host"] },
+        "rejection_codes": { "const": ["ATTEMPT_TOKEN_INVALID", "BODY_TOO_LARGE", "METHOD_NOT_ALLOWED", "PATH_NOT_ALLOWED", "REQUEST_BUDGET_EXHAUSTED", "TRANSFER_ENCODING"] }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "sha256"],
+      "properties": {
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "path", "bytes", "sha256", "sensitive"],
+      "properties": {
+        "label": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+        "path": { "type": "string", "pattern": "^raw/[A-Za-z0-9._-]+$" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/hash" },
+        "sensitive": { "type": "boolean" }
+      }
+    }
+  }
+}

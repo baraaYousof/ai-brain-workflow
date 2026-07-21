@@ -1,0 +1,18 @@
+FROM mirror.gcr.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2
+
+COPY codex.tgz /tmp/codex.tgz
+RUN mkdir -p /opt/codex /run/secrets \
+    && tar -xzf /tmp/codex.tgz --strip-components=1 -C /opt/codex \
+    && rm /tmp/codex.tgz \
+    && test -x /opt/codex/vendor/x86_64-unknown-linux-musl/bin/codex \
+    && ln -s /opt/codex/vendor/x86_64-unknown-linux-musl/bin/codex /usr/local/bin/codex
+
+COPY auth-helper.sh /usr/local/bin/brain-gateway-token
+COPY run-codex.sh /usr/local/bin/brain-codex-gateway-preflight
+RUN chmod 0555 /usr/local/bin/brain-gateway-token /usr/local/bin/brain-codex-gateway-preflight \
+    && chown 65532:65532 /run/secrets
+
+USER 65532:65532
+WORKDIR /workspace
+ENTRYPOINT ["/usr/local/bin/brain-codex-gateway-preflight"]
+CMD []

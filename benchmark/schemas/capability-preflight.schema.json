@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-dev-brain.invalid/schemas/capability-preflight.schema.json",
+  "title": "AI Development Brain executor-isolation capability preflight",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "authority",
+    "acceptance_effect",
+    "evidence_eligible",
+    "attempt_id",
+    "recorded_at",
+    "run_id",
+    "mode",
+    "capability",
+    "failure",
+    "claim",
+    "engine",
+    "image",
+    "policy",
+    "invocation",
+    "target",
+    "controller_observed",
+    "probe_self_report",
+    "checks",
+    "cleanup",
+    "artifacts",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "executor-isolation-capability-preflight" },
+    "authority": { "const": "machine-capability-only" },
+    "acceptance_effect": { "const": null },
+    "evidence_eligible": { "const": false },
+    "attempt_id": { "const": null },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "run_id": { "$ref": "#/$defs/portableId" },
+    "mode": { "enum": ["positive", "negative-control"] },
+    "capability": { "enum": ["proven", "failed", "unavailable"] },
+    "failure": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "expected", "message"],
+          "properties": {
+            "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,127}$" },
+            "expected": { "type": "boolean" },
+            "message": { "type": "string", "minLength": 1, "maxLength": 500 }
+          }
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "statement",
+        "per_attempt_isolation",
+        "benchmark_eligible",
+        "network_policy_enforced",
+        "credential_safe_model_execution"
+      ],
+      "properties": {
+        "scope": { "const": "dated-host-specific-capability" },
+        "statement": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "per_attempt_isolation": { "const": false },
+        "benchmark_eligible": { "const": false },
+        "network_policy_enforced": { "const": false },
+        "credential_safe_model_execution": { "const": false }
+      }
+    },
+    "engine": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "client_version",
+            "server_version",
+            "server_id_sha256",
+            "operating_system",
+            "os_type",
+            "architecture",
+            "kernel_version",
+            "security_options",
+            "executable_sha256"
+          ],
+          "properties": {
+            "client_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "server_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "server_id_sha256": { "$ref": "#/$defs/sha256" },
+            "operating_system": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "os_type": { "const": "linux" },
+            "architecture": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "kernel_version": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "security_options": {
+              "type": "array",
+              "maxItems": 32,
+              "items": { "type": "string", "maxLength": 256 }
+            },
+            "executable_sha256": { "$ref": "#/$defs/sha256" }
+          }
+        }
+      ]
+    },
+    "image": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "base_reference",
+            "dockerfile_sha256",
+            "probe_sha256",
+            "recipe_sha256",
+            "platform"
+          ],
+          "properties": {
+            "id": { "$ref": "#/$defs/imageId" },
+            "base_reference": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "dockerfile_sha256": { "$ref": "#/$defs/sha256" },
+            "probe_sha256": { "$ref": "#/$defs/sha256" },
+            "recipe_sha256": { "$ref": "#/$defs/sha256" },
+            "platform": { "const": "linux/amd64" }
+          }
+        }
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cap_drop_all",
+        "entrypoint",
+        "id",
+        "network_mode",
+        "no_new_privileges",
+        "read_only_root",
+        "runtime",
+        "single_target_mount",
+        "user",
+        "workdir",
+        "memory_bytes",
+        "nano_cpus",
+        "pids_limit",
+        "tmpfs_bytes",
+        "tmpfs_path",
+        "timeout_ms",
+        "max_stdout_bytes",
+        "max_stderr_bytes"
+      ],
+      "properties": {
+        "cap_drop_all": { "const": true },
+        "entrypoint": { "const": "/usr/local/bin/brain-isolation-probe" },
+        "id": { "const": "executor-isolation-preflight-v1" },
+        "network_mode": { "const": "none" },
+        "no_new_privileges": { "const": true },
+        "read_only_root": { "const": true },
+        "runtime": { "const": "runc" },
+        "single_target_mount": { "const": true },
+        "user": { "const": "65532:65532" },
+        "workdir": { "const": "/workspace" },
+        "memory_bytes": { "type": "integer", "minimum": 1 },
+        "nano_cpus": { "type": "integer", "minimum": 1 },
+        "pids_limit": { "type": "integer", "minimum": 1 },
+        "tmpfs_bytes": { "type": "integer", "minimum": 1 },
+        "tmpfs_path": { "const": "/tmp" },
+        "timeout_ms": { "type": "integer", "minimum": 1 },
+        "max_stdout_bytes": { "type": "integer", "minimum": 1 },
+        "max_stderr_bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["create_argv_redacted", "create_argv_sha256", "container_id", "started"],
+      "properties": {
+        "create_argv_redacted": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 128,
+          "items": { "type": "string", "maxLength": 1000 }
+        },
+        "create_argv_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "container_id": { "anyOf": [{ "$ref": "#/$defs/containerId" }, { "type": "null" }] },
+        "started": { "type": "boolean" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provenance", "path_sha256", "initial_entries", "post_entries", "artifact_verified"],
+      "properties": {
+        "provenance": { "const": "controller-created-empty-directory" },
+        "path_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "initial_entries": { "type": "integer", "minimum": 0 },
+        "post_entries": { "type": "integer", "minimum": 0 },
+        "artifact_verified": { "type": "boolean" }
+      }
+    },
+    "controller_observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_verified",
+        "pre_start_inspect_verified",
+        "post_exit_inspect_verified",
+        "exit_code",
+        "signal",
+        "timed_out",
+        "stdout_sha256",
+        "stderr_sha256"
+      ],
+      "properties": {
+        "image_verified": { "type": "boolean" },
+        "pre_start_inspect_verified": { "type": "boolean" },
+        "post_exit_inspect_verified": { "type": "boolean" },
+        "exit_code": { "type": ["integer", "null"] },
+        "signal": { "type": ["string", "null"], "maxLength": 128 },
+        "timed_out": { "type": "boolean" },
+        "stdout_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "stderr_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      }
+    },
+    "probe_self_report": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valid",
+            "nonce_matched",
+            "uid",
+            "target_readable",
+            "target_writable",
+            "root_write_blocked",
+            "tmp_writable",
+            "controller_sentinel_absent",
+            "judge_sentinel_absent",
+            "docker_socket_absent",
+            "workspace_mount_present",
+            "non_loopback_interface_count"
+          ],
+          "properties": {
+            "valid": { "type": "boolean" },
+            "nonce_matched": { "type": "boolean" },
+            "uid": { "type": "integer", "minimum": 0 },
+            "target_readable": { "type": "boolean" },
+            "target_writable": { "type": "boolean" },
+            "root_write_blocked": { "type": "boolean" },
+            "tmp_writable": { "type": "boolean" },
+            "controller_sentinel_absent": { "type": "boolean" },
+            "judge_sentinel_absent": { "type": "boolean" },
+            "docker_socket_absent": { "type": "boolean" },
+            "workspace_mount_present": { "type": "boolean" },
+            "non_loopback_interface_count": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source", "result", "detail"],
+        "properties": {
+          "id": { "$ref": "#/$defs/portableId" },
+          "source": { "enum": ["controller", "probe", "both"] },
+          "result": { "enum": ["pass", "fail", "unavailable"] },
+          "detail": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keep_requested", "container_removed", "target_removed", "errors", "orphan_container_id"],
+      "properties": {
+        "keep_requested": { "type": "boolean" },
+        "container_removed": { "type": "boolean" },
+        "target_removed": { "type": "boolean" },
+        "errors": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "type": "string", "maxLength": 500 }
+        },
+        "orphan_container_id": { "anyOf": [{ "$ref": "#/$defs/containerId" }, { "type": "null" }] }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 16,
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    }
+  },
+  "$defs": {
+    "portableId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "portablePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^./\\\\:\\u0000][^/\\\\:\\u0000]*(?:/[^./\\\\:\\u0000][^/\\\\:\\u0000]*)*$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "imageId": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "containerId": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "path", "bytes", "sha256", "sensitive"],
+      "properties": {
+        "label": { "$ref": "#/$defs/portableId" },
+        "path": { "$ref": "#/$defs/portablePath" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "sensitive": { "type": "boolean" }
+      }
+    }
+  }
+}

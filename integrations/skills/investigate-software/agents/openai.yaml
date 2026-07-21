@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investigate Software"
+  short_description: "Diagnose behavior and test risky assumptions"
+  default_prompt: "Use $investigate-software to investigate this question with bounded repository evidence before proposing a change."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrate Software Work"
+  short_description: "Delegate bounded work without uncontrolled swarms"
+  default_prompt: "Use $orchestrate-software-work to decide whether delegation adds value and to create bounded, verifiable agent missions."

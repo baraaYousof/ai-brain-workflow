@@ -1,0 +1,127 @@
+diff --git a/src/report/json.mjs b/src/report/json.mjs
+index ca77de69ac2e2d856afd1a48e3e9ae8b901fd2c3..dae2e14cb11e7f80d5db034e7da2551acf9a8030 100644
+--- a/src/report/json.mjs
++++ b/src/report/json.mjs
+@@ -3,11 +3,12 @@ const EOL = "\n";
+  * Returns the results of a cruise in JSON
+  *
+  * @param {import("../../types/cruise-result").ICruiseResult} pResults
++ * @param {import("../../types/reporter-options").IJsonReporterOptions} pReporterOptions
+  * @returns {import("../../types/dependency-cruiser").IReporterOutput}
+  */
+-export default function json(pResults) {
++export default function json(pResults, pReporterOptions = {}) {
+   return {
+-    output: JSON.stringify(pResults, null, "  ") + EOL,
++    output: JSON.stringify(pResults, null, pReporterOptions.indent ?? 2) + EOL,
+     exitCode: 0,
+   };
+ }
+diff --git a/test/report/json.spec.mjs b/test/report/json.spec.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bc65876530700d38e015381ec15acca98c71955
+--- /dev/null
++++ b/test/report/json.spec.mjs
+@@ -0,0 +1,24 @@
++import { equal } from "node:assert/strict";
++import json from "#report/json.mjs";
++
++const FIXTURE = {
++  modules: [{ source: "src/a.mjs", dependencies: [] }],
++  summary: { totalCruised: 1 },
++};
++
++describe("[U] report/json", () => {
++  it("uses two spaces by default", () => {
++    equal(json(FIXTURE).output, `${JSON.stringify(FIXTURE, null, 2)}\n`);
++  });
++
++  it("emits compact JSON for indent zero", () => {
++    equal(json(FIXTURE, { indent: 0 }).output, `${JSON.stringify(FIXTURE)}\n`);
++  });
++
++  it("uses the configured indentation", () => {
++    equal(
++      json(FIXTURE, { indent: 8 }).output,
++      `${JSON.stringify(FIXTURE, null, 8)}\n`,
++    );
++  });
++});
+diff --git a/tools/schema/reporter-options.mjs b/tools/schema/reporter-options.mjs
+index 44424372295ee97932f12226373a45d0f2eb001c..167defedaf474ef1e5b221e3550626280ed809c1 100644
+--- a/tools/schema/reporter-options.mjs
++++ b/tools/schema/reporter-options.mjs
+@@ -17,6 +17,7 @@ export default {
+         dot: { $ref: "#/definitions/DotReporterOptionsType" },
+         ddot: { $ref: "#/definitions/DotReporterOptionsType" },
+         flat: { $ref: "#/definitions/DotReporterOptionsType" },
++        json: { $ref: "#/definitions/JsonReporterOptionsType" },
+         markdown: { $ref: "#/definitions/MarkdownReporterOptionsType" },
+         metrics: { $ref: "#/definitions/MetricsReporterOptionsType" },
+         mermaid: { $ref: "#/definitions/MermaidReporterOptionsType" },
+@@ -46,6 +47,22 @@ export default {
+         },
+       },
+     },
++    JsonReporterOptionsType: {
++      type: "object",
++      description: "Options to tweak the output of the JSON reporter",
++      additionalProperties: false,
++      properties: {
++        indent: {
++          type: "integer",
++          minimum: 0,
++          maximum: 8,
++          default: 2,
++          description:
++            "Number of spaces to use for indentation. Zero emits compact JSON. " +
++            "Defaults to two.",
++        },
++      },
++    },
+     MetricsReporterOptionsType: {
+       type: "object",
+       description: "Options to tweak the output of the metrics reporter",
+diff --git a/types/.dependency-cruiser.mjs b/types/.dependency-cruiser.mjs
+index 12f13b06aefd110634fb56e79abd4b785a7caf81..1897fa73dcd1f1a46f676fef4b3da286d1198b5a 100644
+--- a/types/.dependency-cruiser.mjs
++++ b/types/.dependency-cruiser.mjs
+@@ -8,6 +8,9 @@ export default {
+     extraExtensionsToScan: [],
+     exclude: ["[.]dependency-cruiser[.]mjs"],
+     reporterOptions: {
++      json: {
++        indent: 2,
++      },
+       dot: {
+         collapsePattern: ["node_modules/[^/]+"],
+         theme: {
+diff --git a/types/reporter-options.d.mts b/types/reporter-options.d.mts
+index b62eef0adabf508775a8583feea75433d35d7a99..04c665a0162281aa1c1247a6f3ca8c7374599e6d 100644
+--- a/types/reporter-options.d.mts
++++ b/types/reporter-options.d.mts
+@@ -38,6 +38,10 @@ export interface IReporterOptions {
+    * Options to tweak the output of the flat /fdot reporter
+    */
+   flat?: IDotReporterOptions;
++  /**
++   * Options to tweak the output of the JSON reporter
++   */
++  json?: IJsonReporterOptions;
+   /**
+    * Options to tweak the output of the metrics reporter
+    */
+@@ -156,6 +160,13 @@ export interface IErrorReporterOptions {
+    */
+   showAliasedModulesUnresolved?: boolean;
+ }
++export interface IJsonReporterOptions {
++  /**
++   * Number of spaces to use for indentation. Zero emits compact JSON.
++   * Defaults to two.
++   */
++  indent?: number;
++}
+ export interface IMetricsReporterOptions {
+   hideModules?: boolean;
+   hideFolders?: boolean;

@@ -1,0 +1,32 @@
+filters:
+  and:
+    - 'file.inFolder("70 Features")'
+    - 'file.hasTag("brain/feature")'
+properties:
+  file.name:
+    displayName: "Feature"
+  project:
+    displayName: "Project"
+views:
+  - type: table
+    name: "Active Features"
+    filters:
+      not:
+        - 'status == "done"'
+        - 'status == "archived"'
+    order:
+      - file.name
+      - project
+      - status
+      - priority
+      - file.mtime
+  - type: table
+    name: "Completed"
+    filters:
+      and:
+        - 'status == "done"'
+    order:
+      - file.name
+      - project
+      - verified_by
+      - file.mtime

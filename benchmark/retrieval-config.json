@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "algorithm": "lexical-graph-v2",
+  "limit": 8,
+  "primary_limit": 6,
+  "anchor_limit": 3,
+  "anchor_roots": ["src"],
+  "neighbor_hops": 1,
+  "max_neighbors_per_primary": 1,
+  "max_relations_per_slice": 4,
+  "diversity_penalty": 0.45,
+  "same_directory_penalty": 0.2,
+  "query_weights": {
+    "body": 0.25,
+    "heading": 2,
+    "identifier": 3
+  },
+  "weights": {
+    "path": 12,
+    "export": 7,
+    "import": 3,
+    "documentation": 2.5,
+    "heading": 2,
+    "extension": 0.25
+  },
+  "path_class_multipliers": {
+    "source": 1,
+    "test": 0.72,
+    "documentation": 0.6,
+    "fixture": 0.15,
+    "generated": 0.35,
+    "other": 0.75
+  },
+  "partial_match_multiplier": 0.7,
+  "minimum_token_length": 2,
+  "stopword_set": "software-task-english-v1"
+}

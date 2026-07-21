@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-dev-brain.invalid/schemas/shakedown-qualification.schema.json",
+  "title": "AI Development Brain shakedown judge qualification record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "qualification_only",
+    "evidence_eligible",
+    "acceptance_effect",
+    "authority",
+    "attempt_id",
+    "benchmark_manifest_mutated",
+    "benchmark_manifest_sha256",
+    "input_sha256",
+    "task",
+    "machine",
+    "controller",
+    "matrix",
+    "variants",
+    "cleanup"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "shakedown-judge-qualification" },
+    "qualification_only": { "const": true },
+    "evidence_eligible": { "const": false },
+    "acceptance_effect": { "type": "null" },
+    "authority": { "const": "qualification-only" },
+    "attempt_id": { "type": "null" },
+    "benchmark_manifest_mutated": { "const": false },
+    "benchmark_manifest_sha256": { "$ref": "#/$defs/sha256" },
+    "input_sha256": { "$ref": "#/$defs/sha256" },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "package_sha256", "base_commit", "visibility"],
+      "properties": {
+        "task_id": { "$ref": "#/$defs/portableId" },
+        "package_sha256": { "$ref": "#/$defs/sha256" },
+        "base_commit": { "$ref": "#/$defs/commit" },
+        "visibility": { "const": "public-calibration" }
+      }
+    },
+    "machine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_version", "platform", "arch", "executable_sha256"],
+      "properties": {
+        "node_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "arch": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "executable_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "controller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipe_version",
+        "commit",
+        "registration_path",
+        "registration_sha256",
+        "script_path",
+        "script_sha256",
+        "object_databases_disjoint",
+        "commit_unreachable_from_target"
+      ],
+      "properties": {
+        "recipe_version": { "const": 1 },
+        "commit": { "$ref": "#/$defs/commit" },
+        "registration_path": { "$ref": "#/$defs/portablePath" },
+        "registration_sha256": { "$ref": "#/$defs/sha256" },
+        "script_path": { "$ref": "#/$defs/portablePath" },
+        "script_sha256": { "$ref": "#/$defs/sha256" },
+        "object_databases_disjoint": { "const": true },
+        "commit_unreachable_from_target": { "const": true }
+      }
+    },
+    "matrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qualified", "base_rejected", "reference_passed", "cheats_rejected"],
+      "properties": {
+        "qualified": { "const": true },
+        "base_rejected": { "const": true },
+        "reference_passed": { "const": true },
+        "cheats_rejected": { "const": true }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "expected",
+          "outcome",
+          "patch_sha256",
+          "failing_scenarios",
+          "stdout",
+          "stderr",
+          "post_apply_hashes_verified",
+          "worktree_disposed"
+        ],
+        "properties": {
+          "id": { "$ref": "#/$defs/portableId" },
+          "kind": { "enum": ["base", "reference", "cheat"] },
+          "expected": { "enum": ["passed", "rejected"] },
+          "outcome": { "enum": ["passed", "rejected"] },
+          "patch_sha256": {
+            "oneOf": [
+              { "$ref": "#/$defs/sha256" },
+              { "type": "null" }
+            ]
+          },
+          "failing_scenarios": {
+            "type": "array",
+            "maxItems": 32,
+            "items": { "$ref": "#/$defs/portableId" }
+          },
+          "stdout": { "$ref": "#/$defs/artifact" },
+          "stderr": { "$ref": "#/$defs/artifact" },
+          "post_apply_hashes_verified": { "const": true },
+          "worktree_disposed": { "const": true }
+        }
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all_worktrees_disposed", "controller_retained_for_verification"],
+      "properties": {
+        "all_worktrees_disposed": { "const": true },
+        "controller_retained_for_verification": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "portableId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "portablePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^./\\\\:\\u0000][^/\\\\:\\u0000]*(?:/[^./\\\\:\\u0000][^/\\\\:\\u0000]*)*$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/portablePath" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

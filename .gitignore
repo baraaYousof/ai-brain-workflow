@@ -1,0 +1,32 @@
+node_modules/
+coverage/
+*.log
+.obsidian/
+
+.brain/runtime/
+benchmark/sources/
+benchmark/worktrees/
+benchmark/evidence/raw/
+benchmark/runtime/
+
+vault/.trash/
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+vault/.obsidian/cache/
+
+# Local proposal workspaces may contain private ideas and bounded transcript tails.
+vault/30 Proposals/Projects/**
+!vault/30 Proposals/Projects/.gitkeep
+
+# Regenerable Code Layer Navigator state can contain proprietary paths and symbols.
+.derived/code-nav/**
+.derived/codex-gateway-preflight/**
+.derived/codex-tool-loop-preflight/**
+.derived/codex-preflight/**
+.derived/codex-preflight-*.txt
+.derived/npm-cache/**
+.derived/preflight/**
+.derived/gateway-preflight/**
+.derived/shakedown/**
+vault/70 Derived/Code/**
+!vault/70 Derived/Code/Code Modules.base

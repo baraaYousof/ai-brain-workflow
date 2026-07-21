@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Product Experience"
+  short_description: "Create consistent, non-generic product UX"
+  default_prompt: "Use $design-product-experience to turn my preferences and product needs into a consistent, testable experience direction."

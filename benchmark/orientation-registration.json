@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "locked",
+  "eligibility": "held-out-task-authoring-may-begin",
+  "implementation_commit": "0d2cdee5bc18c3bcf17a4c19c04f5202fe58dfbd",
+  "derived_repository_commit": "879c2cf2a35bb08cfa8a2e66bdea19ebbe4634e8",
+  "repository_content_sha256": "b9acd2722b1d3029d041c207f76e88a6e7c585575174b3d090adfab7d4ee61d3",
+  "orientation_map": {
+    "algorithm": "uniform-orientation-map-v2",
+    "artifact_sha256": "71a982e70d4a368ea3092c6733dd478c14c055df07d0de7396a97a6b2fca46fd",
+    "files": 1710,
+    "directories": 450,
+    "source_bodies_stored": false,
+    "api_documentation_stored": "bounded-jsdoc"
+  },
+  "retrieval": {
+    "algorithm": "lexical-graph-v2",
+    "config": "benchmark/retrieval-config.json",
+    "config_sha256": "b0711a1e0187c5405d768f4b561902a1c65e2da065d5cb80e43c02ea8ad01be6"
+  },
+  "implementation_files": [
+    {
+      "path": "src/benchmark/orientation-map.mjs",
+      "sha256": "931ff9cf63e0205b42213c497a30c0ff2e4541994f94f3a626b198fb6ff6fb24"
+    },
+    {
+      "path": "src/benchmark/orientation-retrieval.mjs",
+      "sha256": "270711c8238b31cc690961d48bbe7f4688e39292f11ec3655eb6098744eae2ed"
+    },
+    {
+      "path": "test/benchmark/orientation-map.test.mjs",
+      "sha256": "46a824a9b3e68a57534c55bf832661b7127e2a24aef585e5981cd6efa5e63f98"
+    },
+    {
+      "path": "test/benchmark/orientation-retrieval.test.mjs",
+      "sha256": "fb4aa93d65f0d7eec9d99e80933e0eb8103cdb4b123196c78b6341eafd9cd028"
+    }
+  ],
+  "calibration_packets": [
+    {
+      "task": "DC-01",
+      "packet_sha256": "7a255eb5e999e9aa9e5e4d335b9dce4cc1082d07f9c542bb05f33921e2facd83",
+      "estimated_context_tokens": 1200
+    },
+    {
+      "task": "DC-02",
+      "packet_sha256": "0ef78177b684eaa9e1039c2e7393443d3da8ebbda25a291cfb5a103d2bcd0edb",
+      "estimated_context_tokens": 971
+    },
+    {
+      "task": "DC-03",
+      "packet_sha256": "3077967d2dc1e9c7f65f87f1ae5cbf3ad8aa95aba6e0cf71066b9c4e76b60bc0",
+      "estimated_context_tokens": 1212
+    },
+    {
+      "task": "DC-04",
+      "packet_sha256": "a470956a17327e08dab1d09c3d5e61dfb49c73e4e80acbf428546e89f7aa1d57",
+      "estimated_context_tokens": 1230
+    }
+  ],
+  "lock_rule": "Any change to an implementation file, config, source snapshot, or map artifact invalidates held-out tasks authored against this lock."
+}

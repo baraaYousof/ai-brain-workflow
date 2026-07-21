@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adopt Software Project"
+  short_description: "Connect existing code without redesigning it"
+  default_prompt: "Use $adopt-software-project to understand and connect this existing repository to the Brain without changing its code."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Navigate Codebase"
+  short_description: "Navigate fresh, bounded code graphs"
+  default_prompt: "Use $navigate-codebase to initialize or refresh the local code graph and retrieve the smallest fresh navigation packet for this task."

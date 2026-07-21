@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-dev-brain.local/schemas/codex-tool-loop-integration-preflight.schema.json",
+  "title": "Codex scripted tool-loop integration capability",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "authority",
+    "evidence_eligible",
+    "acceptance_effect",
+    "run_id",
+    "recorded_at",
+    "registration_sha256",
+    "claim",
+    "limitations",
+    "source",
+    "package",
+    "engine",
+    "policy",
+    "configuration",
+    "images",
+    "topology",
+    "transcripts",
+    "pipeline",
+    "judge",
+    "cleanup",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "codex-tool-loop-integration-capability" },
+    "authority": { "const": "integration-capability-only" },
+    "evidence_eligible": { "const": false },
+    "acceptance_effect": { "type": "null" },
+    "run_id": {
+      "type": "string",
+      "pattern": "^codex-tool-loop-[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}$"
+    },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "registration_sha256": { "$ref": "#/$defs/hash" },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statement",
+        "scripted_tool_loop_completed",
+        "codex_solved_task",
+        "benchmark_eligible",
+        "hosted_provider_exercised",
+        "real_provider_credential",
+        "provider_tls_exercised",
+        "general_model_api_only_egress",
+        "production_ready",
+        "quality_percentage_supported"
+      ],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "scripted_tool_loop_completed": { "const": true },
+        "codex_solved_task": { "const": false },
+        "benchmark_eligible": { "const": false },
+        "hosted_provider_exercised": { "const": false },
+        "real_provider_credential": { "const": false },
+        "provider_tls_exercised": { "const": false },
+        "general_model_api_only_egress": { "const": false },
+        "production_ready": { "const": false },
+        "quality_percentage_supported": { "const": false }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "source": { "type": "object" },
+    "package": { "type": "object" },
+    "engine": { "type": "object" },
+    "policy": {
+      "type": "object",
+      "required": [
+        "id",
+        "request_budget",
+        "sandbox",
+        "codex_inner_sandbox",
+        "enforcement_boundary",
+        "workspace_hard_quota",
+        "workspace_post_run_bound_bytes"
+      ],
+      "properties": {
+        "id": { "const": "codex-tool-loop-integration-preflight-v1" },
+        "request_budget": { "const": 2 },
+        "sandbox": { "const": "docker-target-only-writable" },
+        "codex_inner_sandbox": { "const": "disabled-danger-full-access" },
+        "enforcement_boundary": { "const": "docker-executor-only" },
+        "workspace_hard_quota": { "const": false },
+        "workspace_post_run_bound_bytes": { "const": 4194304 }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "required": ["model", "request_budget", "expected_patch_sha256"],
+      "properties": {
+        "model": { "const": "gpt-5.6-sol" },
+        "request_budget": { "const": 2 },
+        "expected_patch_sha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "images": { "type": "object" },
+    "topology": {
+      "type": "object",
+      "required": ["workspace_integrity"],
+      "properties": {
+        "workspace_integrity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "git_baseline_sha256",
+            "git_post_run_sha256",
+            "git_unchanged",
+            "protected_metadata_paths_absent",
+            "root_entries_unchanged",
+            "workspace_baseline_bytes",
+            "workspace_post_run_bytes",
+            "workspace_post_run_bound_bytes",
+            "workspace_post_run_bound_enforced"
+          ],
+          "properties": {
+            "git_baseline_sha256": { "$ref": "#/$defs/hash" },
+            "git_post_run_sha256": { "$ref": "#/$defs/hash" },
+            "git_unchanged": { "const": true },
+            "protected_metadata_paths_absent": { "const": true },
+            "root_entries_unchanged": { "const": true },
+            "workspace_baseline_bytes": { "type": "integer", "minimum": 1, "maximum": 4194304 },
+            "workspace_post_run_bytes": { "type": "integer", "minimum": 1, "maximum": 4194304 },
+            "workspace_post_run_bound_bytes": { "const": 4194304 },
+            "workspace_post_run_bound_enforced": { "const": true }
+          }
+        }
+      }
+    },
+    "transcripts": {
+      "type": "object",
+      "required": [
+        "tool_output_verified",
+        "gateway_request_sha256",
+        "child_token_environment_absent",
+        "child_token_file_readable"
+      ],
+      "properties": {
+        "tool_output_verified": { "const": true },
+        "child_token_environment_absent": { "const": true },
+        "child_token_file_readable": { "const": true },
+        "gateway_request_sha256": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/hash" }
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "required": [
+        "judge_accepted",
+        "judge_semantics",
+        "executor_read_barrier_enforced",
+        "attempt_manifest_sha256",
+        "replay_manifest_sha256",
+        "judge_manifest_sha256"
+      ],
+      "properties": {
+        "judge_accepted": { "const": true },
+        "judge_semantics": { "const": "pipeline-compatibility-only" },
+        "executor_read_barrier_enforced": { "const": false },
+        "attempt_manifest_sha256": { "$ref": "#/$defs/hash" },
+        "replay_manifest_sha256": { "$ref": "#/$defs/hash" },
+        "judge_manifest_sha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "judge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted", "semantic_authority", "executor_read_barrier_enforced"],
+      "properties": {
+        "accepted": { "const": true },
+        "semantic_authority": { "const": "pipeline-compatibility-only" },
+        "executor_read_barrier_enforced": { "const": false }
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "required": ["complete", "errors"],
+      "properties": {
+        "complete": { "const": true },
+        "errors": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bytes", "label", "path", "sha256"],
+        "properties": {
+          "bytes": { "type": "integer", "minimum": 0 },
+          "label": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "$ref": "#/$defs/hash" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

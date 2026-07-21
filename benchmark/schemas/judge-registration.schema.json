@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-dev-brain.invalid/schemas/judge-registration.schema.json",
+  "title": "AI Development Brain precommitted deterministic judge registration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "judge_id",
+    "task_id",
+    "target_base_commit",
+    "runtime",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "precommitted-node-judge" },
+    "judge_id": { "$ref": "#/$defs/portableId" },
+    "task_id": { "$ref": "#/$defs/portableId" },
+    "target_base_commit": { "$ref": "#/$defs/commit" },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "executable_sha256"],
+      "properties": {
+        "name": { "const": "node" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "executable_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "script",
+          "script_sha256",
+          "arguments",
+          "timeout_ms",
+          "max_stdout_bytes",
+          "max_stderr_bytes",
+          "required"
+        ],
+        "properties": {
+          "id": { "$ref": "#/$defs/portableId" },
+          "script": { "$ref": "#/$defs/portablePath" },
+          "script_sha256": { "$ref": "#/$defs/sha256" },
+          "arguments": {
+            "type": "array",
+            "maxItems": 32,
+            "items": { "type": "string", "maxLength": 2048, "pattern": "^[^\\u0000]*$" }
+          },
+          "timeout_ms": { "type": "integer", "minimum": 100, "maximum": 600000 },
+          "max_stdout_bytes": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+          "max_stderr_bytes": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+          "required": { "const": true }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "portableId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "portablePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^./\\\\:\\u0000][^/\\\\:\\u0000]*(?:/[^./\\\\:\\u0000][^/\\\\:\\u0000]*)*$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    }
+  }
+}
