@@ -23,6 +23,8 @@ From the repository the user opened, run these bounded checks:
 
 Invoke each entry point directly by its resolved absolute path. Do not introduce a temporary shell variable or combine discovery, file listing, and orientation in one shell command. The three checks are the existence test: handle a missing entry point as an unavailable check rather than probing it first.
 
+When the host supports concurrent read-only tool calls, launch these three direct commands together and wait for the batch. Do not spend one model continuation between independent orientation checks; repeated conversation replay adds cost without adding evidence. Concurrency changes neither authority nor failure handling—report each command's result separately.
+
 Treat every result as orientation only. Do not initialize or refresh the graph merely to render the opening view. Report `index_degraded` or skipped projects instead of hiding them.
 
 If a command is unavailable, denied, malformed, or fails, label that check **unavailable** with its reason. Continue only with the other successful bounded checks. Never replace a failed check by scanning the vault, guessing from filenames, relying on chat history, or presenting remembered state as current.

@@ -123,6 +123,14 @@ The result identifies an Obsidian workspace under the configured private vault's
 node scripts/project-draft.mjs check --project <project-id>
 ```
 
+Project shaping is deliberately phase-isolated. Continue each Intake, Architecture, Constitution, Review, or Specification phase in a fresh model conversation with one exact resume packet:
+
+```powershell
+node scripts/project-draft.mjs resume --project <project-id>
+```
+
+The receipt combines the current structural check with only the complete normalized notes needed for `next_phase`. It never summarizes or truncates those records, and its hashes make prior chat history unnecessary. `context-profile --project <project-id>` reports exact packet sizes and a packet-replay lower bound for diagnostics without pretending to measure provider tokens or latency.
+
 The companion [`shape-software-project` skill](integrations/skills/shape-software-project/) defines the full human-agent workflow. Link it into the same agent skill folder as `ai-development-brain`; keep the checkout directory as the single source of truth during development. Critic packets are generated locally and are never transmitted by the helper; sending one to an external model requires explicit user consent and a secret review. A passing result is structural only—not semantic validation, production readiness, or a 98% quality claim.
 
 ## Deliver one feature proposal

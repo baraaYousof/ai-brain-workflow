@@ -13,6 +13,16 @@ import {
 } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 
+import {
+  SHAPING_PHASES,
+  buildExactShapingPacket,
+  buildShapingContextProfile,
+  deriveShapingPhase,
+  isShapingPhase,
+  serializedJsonLineBytes,
+  shapingPhaseNoteNames,
+} from "./shaping-context.mjs";
+
 export const PLANNING_AUTHORITY = "proposal-only";
 export const PROJECT_DRAFT_LIMITS = Object.freeze({
   maxIdeaBytes: 32_000,
@@ -21,6 +31,7 @@ export const PROJECT_DRAFT_LIMITS = Object.freeze({
   maxPacketBytes: 128_000,
   minPacketBytes: 4_000,
   defaultPacketBytes: 64_000,
+  defaultPhasePacketBytes: 128_000,
   maxSlugChars: 40,
   maxTitleChars: 120,
   maxPortablePathChars: 240,
@@ -783,6 +794,29 @@ export async function createProjectDraftService({ vaultRoot, clock = () => new D
     return packet;
   }
 
+  async function buildPhasePacket(projectId, phase) {
+    if (!isShapingPhase(phase)) {
+      fail("INVALID_ARGUMENT", `phase must be one of: ${SHAPING_PHASES.join(", ")}`);
+    }
+    const { entries, workspace } = await openWorkspace(projectId);
+    const reviewNames = entries
+      .map((entry) => entry.name)
+      .filter((name) => REVIEW_FILE_PATTERN.test(name))
+      .sort(compareText);
+    const names = shapingPhaseNoteNames(phase, reviewNames);
+    const notes = [];
+    for (const name of names) {
+      const note = await readWorkspaceNote(workspace, name);
+      notes.push({ path: name, content: note.body });
+    }
+    return buildExactShapingPacket({
+      authority: PLANNING_AUTHORITY,
+      projectId,
+      phase,
+      notes,
+    });
+  }
+
   async function resolveRepository({ repository } = {}) {
     const repositoryRoot = await canonicalRepository(repository);
     const rootEntries = await readdir(projectsRoot, { withFileTypes: true });
@@ -970,6 +1004,43 @@ export async function createProjectDraftService({ vaultRoot, clock = () => new D
         "max_bytes",
       );
       return buildPacket(validateProjectId(projectId), maximumBytes);
+    },
+
+    async phasePacket({ projectId, phase, maxBytes } = {}) {
+      const maximumBytes = clampInteger(
+        maxBytes,
+        PROJECT_DRAFT_LIMITS.defaultPhasePacketBytes,
+        PROJECT_DRAFT_LIMITS.minPacketBytes,
+        PROJECT_DRAFT_LIMITS.maxPacketBytes,
+        "max_bytes",
+      );
+      const validatedProjectId = validateProjectId(projectId);
+      if (!isShapingPhase(phase)) {
+        fail("INVALID_ARGUMENT", `phase must be one of: ${SHAPING_PHASES.join(", ")}`);
+      }
+      const packet = phase === "review"
+        ? await buildPacket(validatedProjectId, PROJECT_DRAFT_LIMITS.maxNoteBytes * 4)
+        : await buildPhasePacket(validatedProjectId, phase);
+      if (serializedJsonLineBytes(packet) > maximumBytes) {
+        fail("OUTPUT_LIMIT", "the complete phase packet exceeds max_bytes; split the source record explicitly without summarizing it");
+      }
+      return packet;
+    },
+
+    async contextProfile({ projectId } = {}) {
+      const validatedProjectId = validateProjectId(projectId);
+      const packets = [];
+      for (const phase of SHAPING_PHASES) {
+        const packet = phase === "review"
+          ? await buildPacket(validatedProjectId, PROJECT_DRAFT_LIMITS.maxNoteBytes * 4)
+          : await buildPhasePacket(validatedProjectId, phase);
+        packets.push({ phase, packet, maximumBytes: PROJECT_DRAFT_LIMITS.maxPacketBytes });
+      }
+      return buildShapingContextProfile({
+        authority: PLANNING_AUTHORITY,
+        projectId: validatedProjectId,
+        packets,
+      });
     },
 
     async recordReview({ projectId, packetSha256, critic, output }) {
@@ -1627,8 +1698,16 @@ export async function createProjectDraftService({ vaultRoot, clock = () => new D
       const sortedBlockers = blockers.sort(
         (left, right) => compareText(left.path, right.path) || compareText(left.code, right.code) || compareText(left.field ?? "", right.field ?? ""),
       );
+      const sortedWarnings = warnings.sort(
+        (left, right) => compareText(left.path, right.path) || compareText(left.code, right.code),
+      );
       const contentReady = sortedBlockers.length === 0 && workflowStatus !== "abandoned";
       const planningReady = contentReady && workflowStatus === "planning-ready" && statusDecidedBy === "human";
+      const sourceFingerprint = sha256(encoder.encode(JSON.stringify(
+        [...notes.entries()]
+          .sort(([left], [right]) => compareText(left, right))
+          .map(([name, note]) => ({ name, sha256: sha256(encoder.encode(normalizePlanningText(note.text))) })),
+      )));
       return {
         kind: "planning-draft-check",
         authority: "structural-only",
@@ -1640,10 +1719,17 @@ export async function createProjectDraftService({ vaultRoot, clock = () => new D
         status_decided_by: statusDecidedBy,
         content_ready: contentReady,
         planning_ready_structural: planningReady,
+        next_phase: deriveShapingPhase({
+          blockers: sortedBlockers,
+          workflowStatus,
+          contentReady,
+          planningReady,
+        }),
+        source_fingerprint: sourceFingerprint,
         blocker_count: sortedBlockers.length,
         warning_count: warnings.length,
         blockers: sortedBlockers,
-        warnings: warnings.sort((left, right) => compareText(left.path, right.path) || compareText(left.code, right.code)),
+        warnings: sortedWarnings,
         next_action: workflowStatus === "abandoned"
           ? "leave the abandoned proposal unchanged unless the human explicitly reopens it"
           : contentReady

@@ -17,6 +17,7 @@ related:
   - "[[Safety Contract]]"
   - "[[ADR-0004 Benchmark Harness Before Cognitive Runtime]]"
   - "[[ADR-0007 CLI-First Agent Brain Access]]"
+  - "[[ADR-0020 Phase-Isolated Project Shaping]]"
 ---
 
 # ADR-0008: Proposal-only project shaping

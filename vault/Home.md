@@ -61,6 +61,7 @@ npm run vault:sync -- --target $env:AI_BRAIN_VAULT --apply
 - [[ADR-0017 Public Core and Private Vault Separation]]
 - [[ADR-0018 Fail-Closed Working Vault Routing]]
 - [[ADR-0019 Separate Task Records and Engineering Constitution]]
+- [[ADR-0020 Phase-Isolated Project Shaping]]
 
 ## Open the Brain
 

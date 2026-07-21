@@ -28,6 +28,7 @@ import {
   PROJECT_DRAFT_LIMITS,
   ProjectDraftError,
   createProjectDraftService,
+  normalizePlanningText,
   validateProjectSlug,
 } from "../../src/planning/project-draft.mjs";
 import { createVaultAccess } from "../../src/brain/vault-access.mjs";
@@ -95,6 +96,12 @@ async function replaceTokens(path, replacements) {
     content = content.replaceAll(token, replacement);
   }
   await writeFile(path, content, "utf8");
+}
+
+function noteBody(content) {
+  const normalized = normalizePlanningText(content);
+  const end = normalized.indexOf("\n---\n", 4);
+  return normalized.slice(end + 5);
 }
 
 async function completeDraft(workspace, { features, scenarios, clarificationRounds = [] } = {}) {
@@ -425,6 +432,146 @@ test("review packets are normalized, self-hashed, complete, bounded, and local-o
   );
 });
 
+test("phase packets carry exact bounded records into fresh sessions without summaries", async () => {
+  const fixture = await makeFixture();
+  const created = await startDraft(fixture);
+  await completeDraft(created.workspace_path);
+
+  const expectedPaths = new Map([
+    ["intake", ["00 Intake.md"]],
+    ["architecture", ["00 Intake.md", "10 Architecture Draft.md"]],
+    ["constitution", ["00 Intake.md", "10 Architecture Draft.md", "15 Engineering Constitution.md"]],
+  ]);
+  for (const [phase, paths] of expectedPaths) {
+    const packet = await fixture.service.phasePacket({
+      projectId: created.project_id,
+      phase,
+      maxBytes: PROJECT_DRAFT_LIMITS.maxPacketBytes,
+    });
+    equal(packet.kind, "planning-phase-packet");
+    equal(packet.phase, phase);
+    equal(packet.complete, true);
+    equal(packet.session_contract.fresh_session_required, true);
+    equal(packet.session_contract.prior_conversation_required, false);
+    equal(packet.session_contract.summaries_allowed, false);
+    equal(packet.session_contract.truncation_allowed, false);
+    deepEqual(packet.notes.map((note) => note.path), paths);
+    for (const note of packet.notes) {
+      equal(note.content, noteBody(await readFile(join(created.workspace_path, note.path), "utf8")));
+      equal(note.bytes, Buffer.byteLength(note.content));
+    }
+    const { packet_sha256: packetSha256, ...withoutHash } = packet;
+    equal(createHash("sha256").update(JSON.stringify(withoutHash)).digest("hex"), packetSha256);
+  }
+
+  const reviewPacket = await fixture.service.packet({
+    projectId: created.project_id,
+    maxBytes: PROJECT_DRAFT_LIMITS.maxPacketBytes,
+  });
+  deepEqual(await fixture.service.phasePacket({
+    projectId: created.project_id,
+    phase: "review",
+    maxBytes: PROJECT_DRAFT_LIMITS.maxPacketBytes,
+  }), reviewPacket);
+  await fixture.service.recordReview({
+    projectId: created.project_id,
+    packetSha256: reviewPacket.packet_sha256,
+    critic: "bounded-critic",
+    output: JSON.stringify({ verdict: "go", summary: "The exact records are coherent.", findings: [] }),
+  });
+  const specification = await fixture.service.phasePacket({
+    projectId: created.project_id,
+    phase: "specification",
+    maxBytes: PROJECT_DRAFT_LIMITS.maxPacketBytes,
+  });
+  deepEqual(specification.notes.map((note) => note.path), [
+    "00 Intake.md",
+    "10 Architecture Draft.md",
+    "15 Engineering Constitution.md",
+    "20 Critical Review 01.md",
+    "30 Specification Draft.md",
+  ]);
+  equal(specification.notes.some((note) => Object.hasOwn(note, "summary")), false);
+
+  await rejects(
+    () => fixture.service.phasePacket({
+      projectId: created.project_id,
+      phase: "specification",
+      maxBytes: PROJECT_DRAFT_LIMITS.minPacketBytes,
+    }),
+    hasPlanningCode("OUTPUT_LIMIT"),
+  );
+  await rejects(
+    () => fixture.service.phasePacket({ projectId: created.project_id, phase: "invented" }),
+    hasPlanningCode("INVALID_ARGUMENT"),
+  );
+});
+
+test("context profiles quantify avoidable packet replay without inventing token claims", async () => {
+  const fixture = await makeFixture();
+  const created = await startDraft(fixture);
+  await completeDraft(created.workspace_path);
+  const reviewPacket = await fixture.service.packet({
+    projectId: created.project_id,
+    maxBytes: PROJECT_DRAFT_LIMITS.maxPacketBytes,
+  });
+  await fixture.service.recordReview({
+    projectId: created.project_id,
+    packetSha256: reviewPacket.packet_sha256,
+    critic: "bounded-critic",
+    output: JSON.stringify({ verdict: "go", summary: "Ready for specification.", findings: [] }),
+  });
+
+  const profile = await fixture.service.contextProfile({ projectId: created.project_id });
+  equal(profile.kind, "planning-context-profile");
+  equal(profile.token_usage_measured, false);
+  equal(profile.semantic_quality_verified, false);
+  deepEqual(profile.phases.map((phase) => phase.phase), [
+    "intake",
+    "architecture",
+    "constitution",
+    "review",
+    "specification",
+  ]);
+  ok(profile.phases.every((phase) => phase.within_limit));
+  ok(profile.packet_only_model.same_session_replay_bytes_lower_bound > profile.packet_only_model.isolated_phase_bytes);
+  ok(profile.packet_only_model.avoidable_replay_bytes_lower_bound > 0);
+  ok(profile.packet_only_model.avoidable_replay_percent_lower_bound > 0);
+  match(profile.packet_only_model.limitation, /model tokens/u);
+});
+
+test("draft checks expose a stable fingerprint and the earliest lossless resume phase", async () => {
+  const fixture = await makeFixture();
+  const created = await startDraft(fixture);
+  let checked = await fixture.service.check({ projectId: created.project_id });
+  equal(checked.next_phase, "intake");
+  match(checked.source_fingerprint, /^[a-f0-9]{64}$/u);
+  const firstFingerprint = checked.source_fingerprint;
+  equal((await fixture.service.check({ projectId: created.project_id })).source_fingerprint, firstFingerprint);
+  const intakePath = join(created.workspace_path, "00 Intake.md");
+  await writeFile(intakePath, `${await readFile(intakePath, "utf8")}\n`, "utf8");
+  ok((await fixture.service.check({ projectId: created.project_id })).source_fingerprint !== firstFingerprint);
+
+  await completeDraft(created.workspace_path);
+  checked = await fixture.service.check({ projectId: created.project_id });
+  equal(checked.next_phase, "review");
+  const packet = await fixture.service.packet({
+    projectId: created.project_id,
+    maxBytes: PROJECT_DRAFT_LIMITS.maxPacketBytes,
+  });
+  await fixture.service.recordReview({
+    projectId: created.project_id,
+    packetSha256: packet.packet_sha256,
+    critic: "bounded-critic",
+    output: JSON.stringify({ verdict: "go", summary: "No findings.", findings: [] }),
+  });
+  checked = await fixture.service.check({ projectId: created.project_id });
+  equal(checked.next_phase, "readiness");
+  await setPlanningReady(created.workspace_path);
+  checked = await fixture.service.check({ projectId: created.project_id });
+  equal(checked.next_phase, "complete");
+});
+
 test("critic output is verbatim and create-only review recording resolves concurrent collisions", async () => {
   const fixture = await makeFixture();
   const created = await startDraft(fixture);
@@ -736,6 +883,7 @@ test("the CLI requires explicit stdin, emits stable JSON, and imports no network
     repository: undefined,
     vault: undefined,
     projectId: undefined,
+    phase: undefined,
     maxBytes: undefined,
     packetSha256: undefined,
     critic: undefined,
@@ -748,6 +896,7 @@ test("the CLI requires explicit stdin, emits stable JSON, and imports no network
     repository: ".",
     vault: undefined,
     projectId: undefined,
+    phase: undefined,
     maxBytes: undefined,
     packetSha256: undefined,
     critic: undefined,
@@ -756,6 +905,25 @@ test("the CLI requires explicit stdin, emits stable JSON, and imports no network
     () => parseProjectDraftArguments(["record-review", "--project", "x", "--packet-sha256", "x", "--critic", "x", "--input", "file.json"]),
     /requires --input -/u,
   );
+  deepEqual(parseProjectDraftArguments([
+    "phase-packet",
+    "--project",
+    "example-00000001",
+    "--phase",
+    "architecture",
+  ]), {
+    command: "phase-packet",
+    title: undefined,
+    slug: undefined,
+    idea: undefined,
+    repository: undefined,
+    vault: undefined,
+    projectId: "example-00000001",
+    phase: "architecture",
+    maxBytes: undefined,
+    packetSha256: undefined,
+    critic: undefined,
+  });
 
   const fixture = await makeFixture();
   const result = await runCli([
@@ -776,6 +944,22 @@ test("the CLI requires explicit stdin, emits stable JSON, and imports no network
   const created = JSON.parse(result.stdout.toString("utf8"));
   equal(created.authority, "proposal-only");
   equal(created.canonical_memory_write, false);
+
+  const resumedResult = await runCli([
+    "resume",
+    "--project",
+    created.project_id,
+    "--vault",
+    fixture.vault,
+  ]);
+  equal(resumedResult.code, 0, resumedResult.stderr.toString("utf8"));
+  const resumed = JSON.parse(resumedResult.stdout.toString("utf8"));
+  equal(resumed.kind, "planning-resume-packet");
+  equal(resumed.fresh_session_required, true);
+  equal(resumed.prior_conversation_required, false);
+  equal(resumed.next_phase, "intake");
+  equal(resumed.phase_packet.phase, "intake");
+  equal(resumed.source_fingerprint, resumed.check.source_fingerprint);
 
   const resolved = await runCli([
     "resolve",
